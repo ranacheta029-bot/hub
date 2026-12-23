@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.abdullah.hub'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.abdullah.hub'
+        minSdk 21
+        targetSdk 34
+        versionCode 3
+        versionName '3.0'
+    }
+
+    signingConfigs {
+        hub {
+            storeFile file('keystore/hub-signing.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.hub
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.hub
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}

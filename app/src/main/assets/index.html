@@ -1,0 +1,719 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name=theme-color content="#10233f"><meta id=vp name=viewport content="width=device-width,initial-scale=1,maximum-scale=1"><title>Abdullah Mobile Hub</title><style>
+:root{--navy:#10233f;--blue:#2457a6;--bg:#f3f6fb;--ink:#172338;--muted:#718096;--line:#e5eaf2;--white:#fff;--green:#13845b;--red:#c43d4b;--amber:#b7791f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:650}button.secondary{background:#edf2fa;color:var(--navy);border:1px solid var(--line)}button.danger{background:#fff0f0;color:var(--red);border:1px solid #ffd9dc}button.small{padding:7px 10px;font-size:12px}
+input,select{width:100%;padding:11px 12px;border:1px solid #dce3ee;border-radius:9px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus{border-color:#6c94d5;box-shadow:0 0 0 3px #2457a615}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0e2039,#244f8f)}.loginbox{width:min(420px,100%);background:#fff;padding:30px;border-radius:20px;box-shadow:0 25px 80px #06152b55}.brand{font-size:27px;font-weight:850;letter-spacing:2px;color:var(--navy)}.sub{color:var(--muted);margin:5px 0 22px}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:700;color:#56647a;margin-bottom:6px}.login button{width:100%;margin-top:10px}.hint{background:#f4f7fc;border-radius:10px;padding:12px;color:#64748b;font-size:12px;margin-top:16px}
+.app{display:none;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#d9e4f4;position:fixed;inset:0 auto 0 0;padding:22px 14px;overflow:auto}.logo{font-size:22px;font-weight:850;letter-spacing:2px;color:white;padding:0 12px 4px}.tag{font-size:10px;color:#9eb4d4;letter-spacing:1.5px;padding:0 12px 24px}.navlabel{font-size:10px;color:#8fa5c5;padding:14px 12px 6px;text-transform:uppercase;letter-spacing:1.3px}.nav button{display:flex;align-items:center;width:100%;text-align:left;background:transparent;color:#d9e4f4;padding:11px 12px;margin:2px 0;font-weight:550}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.sidebarbottom{margin-top:25px;padding:15px 12px;border-top:1px solid #ffffff20;font-size:12px;color:#a9bdd8}.main{margin-left:245px;padding:26px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.eyebrow{color:var(--muted);font-size:12px}.page-title{font-size:25px;font-weight:800;margin:2px 0}.userpill{background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:12px;font-weight:650}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 4px 14px #10233f06}.metric-label{color:var(--muted);font-size:12px;font-weight:650}.metric{font-size:26px;font-weight:800;margin-top:7px}.metric-note{font-size:11px;color:var(--muted);margin-top:3px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}.sectionhead h3{margin:0;font-size:16px}.split{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #edf0f5;font-size:12px;white-space:nowrap}th{color:#718096;background:#f8fafd;font-size:11px;text-transform:uppercase;letter-spacing:.5px}tr:last-child td{border-bottom:0}.badge{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:750;background:#eaf7f1;color:var(--green)}.badge.warn{background:#fff5df;color:var(--amber)}.badge.out{background:#fff0f0;color:var(--red)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:13px}.toolbar input{max-width:360px}.toolbar select{max-width:190px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.formgrid .field{margin:0}.actions{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted)}.poslayout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:16px}.possearch{font-size:18px;padding:15px}.productgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.producttile{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;text-align:left;color:var(--ink)}.producttile strong{display:block;margin-bottom:4px}.producttile span{font-size:11px;color:var(--muted)}.producttile b{display:block;color:var(--blue);margin-top:8px}.cartline{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}.cartline small{display:block;color:var(--muted)}.cartline input{width:70px;padding:7px}.totalrow{display:flex;justify-content:space-between;padding:7px 0}.totalrow.grand{font-size:20px;font-weight:850;border-top:1px solid var(--line);margin-top:8px;padding-top:14px}.hidden{display:none!important}.notice{padding:12px 14px;border-radius:10px;background:#edf4ff;color:#355c94;margin-bottom:14px;font-size:12px}.toast{position:fixed;bottom:20px;right:20px;background:#132b4b;color:#fff;padding:12px 16px;border-radius:10px;display:none;z-index:10;box-shadow:0 8px 30px #0002}.footerhint{font-size:11px;color:var(--muted);margin-top:10px}
+@media(max-width:1000px){.sidebar{width:205px}.main{margin-left:205px;padding:18px}.grid{grid-template-columns:repeat(2,1fr)}.split,.poslayout{grid-template-columns:1fr}}
+@media(max-width:680px){.sidebar{position:static;width:100%;padding:12px}.logo{display:inline-block}.tag{display:inline-block;padding:0 8px 0}.nav{display:flex;overflow:auto;gap:4px}.navlabel,.sidebarbottom{display:none}.nav button{white-space:nowrap;width:auto;padding:9px}.main{margin:0;padding:14px}.topbar{align-items:flex-start}.grid{gap:9px}.metric{font-size:21px}.formgrid{grid-template-columns:1fr 1fr}.productgrid{grid-template-columns:1fr}.userpill{font-size:11px}}
+.topbar .userpill{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.topbar #netState{font-size:11px;color:#13845b}.topbar #syncState{font-size:11px;color:#718096}@media(max-width:680px){.topbar .userpill{max-width:100%;justify-content:flex-start}}
+.badge.ok{background:#e7f6ee;color:#167448}.metric{font-size:25px;font-weight:750;color:#172b4d}.muted{color:#718096;font-size:13px}.grid .card{min-width:0}#smartFindResults{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+.extrascreen{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}.excelgrid{width:100%;border-collapse:collapse;min-width:500px}.excelgrid td,.excelgrid th{border:1px solid #dfe5ef;padding:5px}.excelgrid input{border:0;padding:8px;min-width:85px}.calcbox{position:fixed;right:18px;bottom:65px;width:min(320px,calc(100vw - 36px));z-index:30;background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 12px 50px #10233f33;display:none}.calcbox input{font-size:24px;text-align:right;margin-bottom:8px}.calcbuttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.calcbuttons button{padding:12px 4px}.brandfoot{position:fixed;right:10px;bottom:6px;font-size:10px;color:#718096;background:#ffffffdd;padding:3px 7px;border-radius:6px;z-index:5}
+
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}.k{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 4px 14px #10233f06;color:var(--muted);font-size:12px;font-weight:650}.k b{display:block;font-size:25px;font-weight:750;color:#172b4d;margin-top:7px}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:6px}label{display:block;font-size:12px;font-weight:700;color:#56647a}label input,label select,label textarea{margin-top:6px}
+textarea{width:100%;padding:11px 12px;border:1px solid #dce3ee;border-radius:9px;font:inherit}.card+.card,.grid+.card,.tablewrap+.card{margin-top:14px}.card table{min-width:0}
+a{color:var(--blue);font-weight:650;cursor:pointer;margin-right:10px}td a{display:inline-block;padding:6px 10px;margin:0 6px 0 0;border-radius:9px;background:#edf2fa;color:var(--navy);border:1px solid var(--line);font-size:12px}
+td a[onclick*="del("],td a[onclick*="voidSale"]{background:#fff0f0;color:var(--red);border-color:#ffd9dc}.topbar+h2{display:none}.bad{color:var(--red)}.hint a{color:var(--blue)}
+.bar{height:5px;background:#e5eaf2;border-radius:5px;overflow:hidden;margin-top:22px}.bar i{display:block;height:100%;width:0;background:var(--blue);animation:ld 1.3s ease forwards}@keyframes ld{to{width:100%}}
+.sw{display:inline-block;width:64px;height:40px;border-radius:8px;border:2px solid #fff;box-shadow:0 0 0 1px #cdd6e3;margin:4px;cursor:pointer}
+body.wp .login{background:transparent}body.wp .main{background:rgba(243,246,251,.92);border-radius:14px}
+body.rtl .sidebar{inset:0 0 0 auto}body.rtl .main{margin-left:0;margin-right:245px}body.rtl th,body.rtl td{text-align:right}
+@media(max-width:1000px){.g{grid-template-columns:repeat(2,1fr)}.fg{grid-template-columns:1fr 1fr}}@media(max-width:680px){.fg{grid-template-columns:1fr}body.rtl .main{margin-right:0}}
+</style><style>:root{--navy:#1d1d1f;--blue:#0a84ff;--bg:#f5f5f7;--ink:#1d1d1f;--muted:#86868b;--line:#e5e5ea;--green:#34c759;--red:#ff3b30;--amber:#ff9f0a}body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif}button{border-radius:12px}</style><style>.set-c{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}.set-l{display:block;margin:8px 0 3px;color:#86868b;font-size:12px}.set-i{width:100%;box-sizing:border-box;margin-bottom:6px}.secondary{background:#e8e8ed;color:#1d1d1f}</style></head><body><div id=app></div><script>'use strict';
+const $=i=>document.getElementById(i),E=new TextEncoder(),D=new TextDecoder(),cr=crypto.subtle;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rs=n=>'Rs '+(+n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const v=i=>$(i).value.trim().slice(0,120),nm=i=>{const x=parseFloat($(i).value);return isFinite(x)&&x>=0&&x<1e9?x:NaN};
+const o=(a,f)=>a.map(f).join(''),list=a=>'<ul>'+(o(a,x=>'<li>'+x+'</li>')||'<li>Nothing yet</li>')+'</ul>';
+const msg=t=>{let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>{e.style.display='none'},3800)},app=h=>{$('app').innerHTML=h+(typeof UPG_EXTRA==='function'?UPG_EXTRA():'');document.body.classList.toggle('auth',!(typeof DB!=='undefined'&&DB&&me)||custMode);tr()};
+let V,DB,me,dek,raw,tab='home',armed='',rp=1,tm,last=Date.now();
+const kek=async(p,s)=>cr.deriveKey({name:'PBKDF2',salt:s,iterations:300000,hash:'SHA-256'},await cr.importKey('raw',E.encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const seal=async(k,d)=>{const iv=crypto.getRandomValues(new Uint8Array(12));return{iv:b64(iv),ct:b64(await cr.encrypt({name:'AES-GCM',iv},k,d))}};
+const unseal=async(k,x)=>new Uint8Array(await cr.decrypt({name:'AES-GCM',iv:ub(x.iv)},k,ub(x.ct)));
+const impDek=r=>cr.importKey('raw',r,'AES-GCM',false,['encrypt','decrypt']);
+const save=async()=>{try{const sealed=await seal(dek,E.encode(JSON.stringify(DB)));const back=JSON.parse(D.decode(await unseal(dek,sealed)));if(back.shop!==DB.shop)throw new Error('verify failed');V.db=sealed;V.shop=DB.shop;localStorage.setItem('vault',JSON.stringify(V))}catch(e){msg('Could not save. Your last saved copy is still safe. Make a backup now.')}};
+const log=a=>{DB.audit.push({t:Date.now(),u:me.n,a});DB.audit=DB.audit.slice(-2000)};
+async function mkUser(n,r,pin){const s=crypto.getRandomValues(new Uint8Array(16));return{n,r,s:b64(s),w:await seal(await kek(pin,s),raw)}}
+async function setup(){const n=v('sn'),p=$('p1').value;if(!n||p.length<8||p!==$('p2').value)return msg('Enter a shop name and the same 8+ character password twice.');
+raw=crypto.getRandomValues(new Uint8Array(32));dek=await impDek(raw);DB=newDB(n);
+me={n:'Owner',r:'owner'};V={v:1,shop:n,users:[await mkUser('Owner','owner',p)]};me=V.users[0];const rk=await mkRec();log('Shop created');await save();showKey(rk)}
+async function login(){const f=+localStorage.fails||0,u0=+localStorage.until||0;if(Date.now()<u0)return msg('Too many attempts. Wait '+Math.ceil((u0-Date.now())/1000)+' seconds.');
+try{const u=V.users.find(x=>x.n===v('un'));raw=await unseal(await kek($('pw').value,ub(u.s)),u.w);dek=await impDek(raw);DB=Object.assign(newDB(''),JSON.parse(D.decode(await unseal(dek,V.db))));me=u;localStorage.lu=u.n;localStorage.fails=0;log('Login');await save();start()}
+catch(e){secLog(v('un'));guardAlert();localStorage.fails=f+1;if(f+1>=5)localStorage.until=Date.now()+Math.min(900,30*(f-3))*1000;msg('Wrong password.')}}
+function lock(){DB=me=dek=raw=null;cart=[];custMode=false;chat=[];clearTimeout(tm);try{V=JSON.parse(localStorage.getItem('vault')||'null')}catch(e){return app('<div class=lg>Data file is damaged. Reinstall and restore a backup.</div>')}V?showLogin():showSetup()}
+function start(){tab=me.r=='owner'?'home':'pos';armed='';bump();render()}
+function bump(){last=Date.now();clearTimeout(tm);if(me&&!custMode)tm=setTimeout(lock,12e4)}
+['touchstart','keydown','click'].forEach(e=>addEventListener(e,bump,true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me&&!custMode&&Date.now()-last>12e4)lock()});
+onerror=m=>{const e=$('m');if(e)e.textContent='Error: '+m};
+const LOGO='<svg viewBox="0 0 64 64" width="40" height="40"><rect width="64" height="64" rx="14" fill="#10233f"/><rect x="19" y="8" width="26" height="48" rx="6" fill="none" stroke="#fff" stroke-width="3"/><path d="M26 43l6-20 6 20M28.5 37h7" stroke="#5b9bff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="50" r="1.8" fill="#fff"/></svg>';
+const logo=()=>LOGO,cap=s=>s[0].toUpperCase()+s.slice(1),nz=i=>{const x=parseFloat($(i).value);return isFinite(x)&&x>0?x:0},td=()=>new Date().setHours(0,0,0,0),fd=t=>new Date(t).toLocaleDateString(),ft=t=>new Date(t).toLocaleString(),sm=(a,g)=>a.reduce((z,x)=>z+g(x),0);
+const kv=a=>'<table>'+o(a,([k,x])=>`<tr><td>${esc(k)}</td><td>${esc(x===''||x==null?'N/A':x)}</td></tr>`)+'</table>';
+const NET='s:Jazz,Zong,Telenor,Ufone,SCOM,Other network',WAL=[['type','','s:In (paisa aya),Out (paisa gaya),Bill payment'],['acc','Account number'],['name','Holder name','p'],['amt','Amount','n'],['com','Commission','z*']];
+const CATS=['Electric bill','Shop rent','Loan / installment','Home expense','Salary','Shop expense','Other'];
+const BANKS=['Meezan Bank','Easypaisa Merchant','HBL','UBL','MCB Bank','Allied Bank','Bank Alfalah','Askari Bank','Bank AL Habib','Faysal Bank','Habib Metropolitan Bank','Standard Chartered','Soneri Bank','Silk Bank','JS Bank','Dubai Islamic Bank','BankIslami','Al Baraka Bank','National Bank of Pakistan','Bank of Punjab','Bank of Khyber','Sindh Bank','First Women Bank','ZTBL','Other bank'];
+const R0={
+stock:['Product & Stock',[['n','Product name'],['bar','Barcode','p'],['brand','Brand','p'],['cat','Category','p'],['loc','Shelf / location','p'],['q','Quantity','n'],['c','Cost price','n*'],['p','Sale price','n']]],
+purchases:['Purchases & Suppliers',[['sup','Supplier','p'],['item','Item name'],['qty','Quantity','n'],['cost','Cost each','n'],['price','Sale price each','n'],['paid','Paid (Rs.)','z']]],
+mobiles:['Mobile Stock / IMEI',[['model','Brand / Model'],['imei','IMEI (15 digits)'],['imei2','IMEI 2','p'],['kind','','s:New,Used'],['color','Color','p'],['loc','Shelf / location','p'],['cost','Cost (Rs.)','n*'],['price','Sale price','n'],['st','Status','h']]],
+usedbuy:['Used Phone Purchases',[['sname','Seller name'],['sphone','Seller phone'],['cnic','Seller CNIC (13 digits)'],['saddr','Seller address','p'],['model','Phone model'],['imei','IMEI (15 digits)'],['cond','Condition','s:Excellent,Good,Fair,Poor'],['acc','Accessories (box, charger…)','p'],['price','Price paid to seller','n'],['exp','Expected sale price','n*']]],
+repairs:['Mobile Repairs',[['cust','Customer'],['phone','Phone'],['model','Device / Model'],['imei','IMEI','p'],['issue','Problem'],['est','Estimate (Rs.)','n'],['adv','Advance (Rs.)','z'],['parts','Parts / repair cost (Rs.)','z*'],['final','Final charge (Rs.)','z'],['status','','s:Pending,In progress,Ready,Delivered']]],
+inst:['Installments',[['cust','Customer'],['phone','Phone'],['item','Item / IMEI'],['cost','Our cost (Rs.)','n*'],['total','Total price (Rs.)','n'],['adv','Advance (Rs.)','z'],['months','Months','n'],['due0','First due date','d'],['guar','Guarantor','p']]],
+customers:['Customers',[['name','Name'],['phone','Phone'],['addr','Address','p']]],
+returns:['Returns & Warranty',[['type','','s:Return,Warranty claim'],['item','Item / IMEI'],['cust','Customer'],['why','Reason'],['refund','Refund (Rs.)','z'],['status','','s:Open,Resolved']]],
+expenses:['Daily Expenses',[['title','What for'],['cat','Category','s:'+CATS.join(',')],['amt','Amount','n']]],
+salary:['Staff Salary',[['staff','Employee'],['month','Month'],['amt','Amount','n'],['note','Note','p']]],
+loadin:['Load Wallet (SIM top-up)',[['net','',NET],['amt','Load added (Rs.)','n'],['cost','Paid for it (Rs.)','n*'],['note','Note','p']]],orders:['Purchase Orders',[['sup','Supplier','p'],['item','Item name'],['qty','Quantity','n'],['cost','Expected cost each','n'],['price','Sale price each','z'],['status','','s:Ordered,Received,Cancelled']]],jazzcash:['JazzCash',WAL],easypaisa:['Easypaisa',WAL],
+transactions:['Money Transactions',[['bank','','s:'+BANKS.join(',')],['type','','s:In (paisa aya),Out (paisa gaya)'],['name','Name'],['amt','Amount','n'],['com','Commission','z*'],['ref','Reference','p']]],
+load:['Mobile Load',[['net','',NET],['num','Mobile number'],['amt','Load amount','n'],['com','Commission','z*']]],
+packages:['Mobile Packages',[['num','Customer number'],['pack','Package'],['amt','Amount','n'],['com','Commission','z*']]],
+telecom:['SIM & Telecom',[['net','',NET],['svc','Service (new SIM, MNP…)'],['cust','Customer'],['amt','Amount','n'],['com','Commission','z*']]]};
+const CR=['jazzcash','easypaisa','load','packages','telecom','transactions'],NP=['stock','purchases','mobiles','customers','expenses','salary','returns','inst','loadin','orders'];
+const newDB=n=>({shop:n,addr:'',tel:'',foot:'Thank you for your business!',auto:1,low:3,sales:[],instpay:[],att:[],audit:[],cashclose:[],cpay:[],budget:{},cats:CATS0.slice(),rack:{},invoices:[],rates:{},pay:{},qr:'',sheet:[],custom:[],seq:1,...Object.fromEntries(Object.keys(R0).map(k=>[k,[]]))});
+const getR=k=>R0[k]||(c=>c&&[c.t,c.f.map((n,i)=>['f'+i,n,'p'])])(DB.custom.find(c=>c.k==k));
+const N=[['hub','Home'],['home','Dashboard'],['ask','Shop Assistant'],['pos','Accessories POS'],['msale','Mobile Sales'],['usedbuy','Buy Used Phone'],['repairs','Mobile Repairs'],['find','Find Any Item'],['stock','Product & Stock',1],['intake','Add Stock (Invoice)',1],['orders','Purchase Orders',1],['purchases','Purchases & Suppliers',1],['mobiles','Mobile Stock / IMEI',1],['inst','Installments',1],['jazzcash','JazzCash'],['easypaisa','Easypaisa'],['load','Mobile Load'],['loadin','Load Wallet',1],['packages','Mobile Packages'],['telecom','SIM & Telecom'],['transactions','Money Transactions'],['customers','Customers'],['expenses','Daily Expenses'],['att','Attendance'],['alerts','Shop Alerts'],['calc','Calculator'],['returns','Returns & Warranty',1],['salary','Staff Salary',1],['hist','Sales History',1],['rep','Reports',1],['cash','Accounts & Cash Close',1],['set','Settings',1]];
+const OWN=new Set(N.filter(x=>x[2]).map(x=>x[0]));
+const HK={customers:r=>{if(DB.customers.some(c=>c.name.toLowerCase()==r.name.toLowerCase()))return'This customer already exists.'},mobiles:r=>{r.st='In stock'},
+purchases:r=>{let it=DB.stock.find(x=>x.n.toLowerCase()==r.item.toLowerCase());if(!it)DB.stock.push(it={id:DB.seq++,n:r.item,bar:'',brand:'',q:0,c:r.cost,p:r.price});it.q+=r.qty;it.c=r.cost;if(r.price)it.p=r.price},
+usedbuy:r=>{DB.mobiles.push({id:DB.seq++,t:r.t,by:r.by,model:r.model,imei:r.imei,imei2:'',kind:'Used',color:'',cost:r.price,price:r.exp,st:'In stock'})},
+inst:r=>{if(r.adv>=r.total)return'Advance must be less than the total.';r.months=Math.max(1,Math.round(r.months));r.monthly=Math.ceil((r.total-r.adv)/r.months);r.due0=new Date(r.due0+'T00:00:00').getTime()}};
+const ip=p=>{const paid=p.adv+sm(DB.instpay.filter(x=>x.plan==p.id),x=>x.amt),rem=Math.max(0,p.total-paid),d=new Date(p.due0);d.setMonth(d.getMonth()+Math.floor(Math.max(0,paid-p.adv)/p.monthly));return{paid,rem,next:d.getTime()}};
+const overdue=()=>DB.inst.filter(p=>{const s=ip(p);return s.rem&&s.next<td()}),comm=t0=>CR.reduce((z,k)=>z+sm(DB[k].filter(x=>x.t>=t0),x=>x.com),0);
+function rcpt(t,no,b){return`<!doctype html><meta charset=utf-8><style>body{margin:0;font:13px/1.45 "Segoe UI",Arial,sans-serif;color:#172338}.r{width:80mm;max-width:100%;margin:auto;padding:10px}.c{text-align:center;color:#556;font-size:12px}h1{font-size:18px;margin:4px 0;text-align:center;color:#10233f}.b{background:#10233f;color:#fff;text-align:center;padding:5px;border-radius:5px;letter-spacing:1px;margin:8px 0;font-weight:700}table{width:100%;border-collapse:collapse;margin:6px 0}td,th{padding:3px 0;border-bottom:1px dashed #b8c2d0;text-align:left}td:last-child,th:last-child{text-align:right}.t td{font-size:16px;font-weight:700;border-top:2px solid #10233f;border-bottom:2px solid #10233f}.sg{display:flex;justify-content:space-between;margin-top:36px;font-size:11px}.sg span{border-top:1px solid #000;padding-top:2px;width:45%;text-align:center}.u{direction:rtl;text-align:center;font:13px/2 'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Segoe UI',Tahoma,sans-serif;margin-top:8px}.u small{display:block;font-size:10px;color:#667;line-height:1.8}</style><div class=r><div class=c>${LOGO.replace('width="40" height="40"','width="52" height="52"')}</div><h1>${esc(DB.shop)}</h1><div class=c>${esc(DB.addr)}<br>${esc(DB.tel)}</div><div class=b>${esc(t)}</div><div class=c>No. ${esc(no)} · ${ft(Date.now())}<br>Served by ${esc(me.n)}</div>${b}${payBlock()}${warm(t)}<div class=c style="margin-top:10px">${esc(DB.foot)}</div><div class=c style="font-size:10px;margin-top:4px">Software developed by Abu Huraira</div></div>`}
+function pr(h){if(window.Android&&window.Android.print)return window.Android.print(h,'Receipt');if(window.Desktop)return window.Desktop.print(h,localStorage.silent!='0');const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);f.onload=()=>{f.contentWindow.print();setTimeout(()=>f.remove(),6e4)};f.srcdoc=h}
+function prt(k,id){const r=DB[k].find(x=>x.id==id),d=getR(k);if(!r||!d)return;let b=kv(d[1].filter(x=>(x[2]||'')[0]!='h'&&!/\*$/.test(x[2]||'')).map(x=>[x[1]||cap(x[0]),(x[2]||'')[0]=='d'&&typeof r[x[0]]=='number'?fd(r[x[0]]):r[x[0]]]));
+if(k=='usedbuy')b+='<p class=c>I declare that this phone is my own property, is not stolen or blocked, and I sell it to the shop for the price above.</p><div class=sg><span>Seller signature</span><span>Shop signature</span></div>';
+if(k=='repairs')b+='<p class=c>Bring this job card to collect your device. The shop is not responsible for data loss.</p>';
+pr(rcpt(d[0].toUpperCase(),k.slice(0,2).toUpperCase()+r.id,b))}
+function printSale(s,f){if(!f&&s.kind=='pos'&&s.total<(DB.minSlip==null?1000:DB.minSlip))return;const sub=sm(s.lines,l=>l.q*l.p);pr(rcpt(s.kind=='mobile'?'SALES RECEIPT':'CASH MEMO','S'+s.id,(s.cust?`<div class=c>Customer: ${esc(s.cust)} ${esc(s.ph||'')}</div>`:'')+`<table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>${o(s.lines,l=>`<tr><td>${esc(l.i)}</td><td>${l.q}</td><td>${l.p}</td><td>${l.q*l.p}</td></tr>`)}</table>`+kv([['Subtotal',rs(sub)],['Discount',rs(s.disc)]])+`<table class=t><tr><td>TOTAL</td><td>${rs(s.total)}</td></tr></table>`+kv([['Paid ('+(s.pm||'Cash')+')',rs(s.paid)],[s.paid>=s.total?'Change':'Balance due',rs(Math.abs(s.paid-s.total))]])+(s.warr?`<div class=c>Warranty: ${esc(s.warr)}</div>`:'')))}
+const rePrint=id=>printSale(DB.sales.find(x=>x.id==id),1);
+const salesTbl=a=>`<div style="overflow:auto"><table><tr><th>Date</th><th>No.</th><th>Items</th><th>Total</th><th>Paid</th><th>By</th><th></th></tr>${o(a,s=>`<tr><td>${ft(s.t)}</td><td>S${s.id}</td><td>${esc(s.lines.map(l=>l.i+' ×'+l.q).join(', '))}</td><td>${rs(s.total)}</td><td>${rs(s.paid)}</td><td>${esc(s.by)}</td><td><a onclick="rePrint(${s.id})">Print</a>${me.r=='owner'?`<a onclick="voidSale(${s.id})">Void</a>`:''}</td></tr>`)}</table></div>`;
+const acts=(k,r)=>(NP.includes(k)?'':`<a onclick="prt('${k}',${r.id})">Print</a>`)+(r.status?`<a onclick="nxt('${k}',${r.id})">▸ ${esc(r.status)}</a>`:'')+(me.r=='owner'?`<a onclick="askPw(()=>startEdit('${k}',${r.id}))">Edit</a><a onclick="del('${k}',${r.id})">Delete</a>`:'');
+const XT={inst:[['Paid','Left','Next due','Receive'],r=>{const s=ip(r);return[rs(s.paid),rs(s.rem),s.rem?`<span class="${s.next<td()?'bad':''}">${fd(s.next)}</span>`:'Cleared',s.rem?`<input id=ia${r.id} type=number style="width:90px"> <a onclick="pay(${r.id})">Pay</a>`:'']}]};
+function G(k){const d=getR(k);if(!d)return'<p>Not found.</p>';DB[k]=DB[k]||[];const ow=me.r=='owner',f=d[1],vf=f.filter(x=>ow||!/\*$/.test(x[2]||'')),X=XT[k];let rows=DB[k];
+const form=o(f.filter(x=>(x[2]||'')[0]!='h'&&(ow||!/\*$/.test(x[2]||''))),([n,l,t=''])=>`<label>${esc(l||cap(n))}${t[0]=='s'?`<select id=f_${n}>${o(t.slice(2).split(','),x=>`<option>${x}</option>`)}</select>`:`<input id=f_${n}${/^[nz]/.test(t)?' type=number inputmode=decimal':t[0]=='d'?' type=date':''} autocomplete=off>`}</label>`);
+const tbl=(ow||k!='usedbuy')?`<div class=card style="overflow:auto"><table><tr><th>Date</th>${o(vf,x=>`<th>${esc(x[1]||cap(x[0]))}</th>`)}${X?o(X[0],h=>`<th>${h}</th>`):''}<th></th></tr>${o(rows.slice(-100).reverse(),r=>`<tr><td>${fd(r.t)}</td>${o(vf,([n,l,t=''])=>{const x=r[n];return`<td${k=='stock'&&n=='q'&&x<=DB.low?' class=bad':''}>${t[0]=='d'&&typeof x=='number'?fd(x):esc(x)}</td>`})}${X?o(X[1](r),c=>`<td>${c}</td>`):''}<td>${acts(k,r)}</td></tr>`)}</table></div>`:'';
+return`<h2>${esc(d[0])}</h2><div class=card><div class=fg>${form}</div><button class=pri onclick="add('${k}')">${editing&&editing.k==k?'Update record':'Save'+(NP.includes(k)?'':' & print receipt')}</button>${editing&&editing.k==k?' <a onclick="editing=null;render()">Cancel edit</a>':''}</div>${tbl}`}
+async function add(k){const d=getR(k);if(!d)return;DB[k]=DB[k]||[];const r={id:DB.seq++,t:Date.now(),by:me.n};
+for(const[n,l,t='']of d[1]){const b=t[0]||'';if(b=='h')continue;const el=$('f_'+n);if(!el){r[n]=b=='n'||b=='z'?0:'';continue}const w=el.value.trim().slice(0,120);let x=w;
+if(b=='n'||b=='z'){x=w===''&&b=='z'?0:parseFloat(w);if(!isFinite(x)||x<0||x>=1e9)return msg('Check: '+(l||n))}else if(b!='p'&&b!='s'&&!w)return msg('Please fill: '+(l||cap(n)));
+if(n.startsWith('imei')&&w&&!/^\d{15}$/.test(w))return msg('IMEI must be 15 digits.');
+if(n=='imei'&&!editing&&(k=='mobiles'||k=='usedbuy')&&DB.mobiles.some(m=>m.imei==w))return msg('This IMEI is already in stock.');
+if(n=='cnic'&&!/^\d{13}$/.test(w.replace(/-/g,'')))return msg('CNIC must be 13 digits.');const fe=FV(n,w,k);if(fe)return msg(fe);r[n]=x}
+if(k=='stock'){if(!r.bar)r.bar=genBar();else if(DB.stock.some(x=>x.bar==r.bar&&!(editing&&x.id==editing.id)))return msg('This barcode already exists.')}if('com' in r&&!r.com&&DB.rates[k])r.com=Math.round(r.amt*DB.rates[k])/100;
+if(editing&&editing.k==k){const o2=DB[k].find(x=>x.id==editing.id);if(o2){if(k=='inst'){const e2=HK.inst(r);if(e2)return msg(e2)}Object.keys(r).forEach(f=>{if(!['id','t','by'].includes(f))o2[f]=r[f]});log('Edited '+k+' #'+o2.id);editing=null;await save();render();return msg('Updated')}}
+const e=HK[k]&&HK[k](r);if(e)return msg(e);DB[k].push(r);log('Added to '+k+' #'+r.id);await save();render();msg('Saved');if(DB.auto&&!NP.includes(k))prt(k,r.id)}
+function del(k,id){if(me.r!='owner')return;askPw(async()=>{DB[k]=DB[k].filter(x=>x.id!=id);log('Deleted '+k+' #'+id);await save();render()})}
+async function nxt(k,id){const r=DB[k].find(x=>x.id==id),op=getR(k)[1].find(x=>x[0]=='status')[2].slice(2).split(',');const was=r.status;r.status=op[(op.indexOf(r.status)+1)%op.length];if(k=='orders'&&was=='Ordered'&&r.status=='Received')HK.purchases({item:r.item,qty:r.qty,cost:r.cost,price:r.price});log(k+' #'+id+' → '+r.status);await save();render()}
+async function pay(id){const p=DB.inst.find(x=>x.id==id),a=nz('ia'+id),s=ip(p);if(!a||a>s.rem)return msg('Enter an amount up to '+rs(s.rem));DB.instpay.push({id:DB.seq++,t:Date.now(),plan:id,amt:a,by:me.n});log('Installment '+a+' from '+p.cust);await save();render();const n=ip(p);if(DB.auto)pr(rcpt('INSTALLMENT RECEIPT','I'+id,kv([['Customer',p.cust],['Item',p.item],['Received',rs(a)],['Total paid',rs(n.paid)],['Remaining',rs(n.rem)],['Monthly installment',rs(p.monthly)]])))}
+let cart=[],fq='';
+const P={
+home(){const ow=me.r=='owner',t0=td(),s=DB.sales.filter(x=>x.t>=t0&&!x.rush),pf=sm(s,x=>x.total-sm(x.lines,l=>l.q*l.c)),hs=DB.mobiles.filter(x=>x.st=='In stock'),sc=sm(DB.stock,x=>x.q*x.c)+sm(hs,x=>x.cost),ss=sm(DB.stock,x=>x.q*x.p)+sm(hs,x=>x.price);
+const K=[['Sales today',rs(sm(s,x=>x.total))],...(ow?[['Profit today',rs(pf+comm(t0))]]:[]),['Expenses today',rs(sm(DB.expenses.filter(x=>x.t>=t0),x=>x.amt))],['Customers owe you',rs(sm(DB.customers,c=>Math.max(0,bal(c))))],...(ow?[['You owe suppliers',rs(sm(DB.invoices,i=>i.total-i.paid))],['Overdue installments',overdue().length]]:[]),['Repairs pending',DB.repairs.filter(x=>x.status!='Delivered').length],['Low stock items',DB.stock.filter(x=>x.q<=DB.low).length]];
+return`<div class=g>${o(K,([a,b])=>`<div class=k>${a}<b>${b}</b></div>`)}</div><div class=card><h3>💰 Accounts: JazzCash, Easypaisa, banks</h3>${accTbl()}</div><div class=card><h3>📶 Load wallet</h3>${loadTbl()}</div><div class=card><h3>📦 Stock money</h3><table><tr><td>Stock at sale price</td><td>${rs(ss)}</td></tr>${ow?`<tr><td>Stock at cost</td><td>${rs(sc)}</td></tr>`:''}<tr><td>Handsets in stock</td><td>${hs.length}</td></tr></table></div>${ow?`<div class=card><h3>Owner controls</h3><div class=actions><button onclick="go('cashless')">Verify payments (${DB.sales.filter(s=>s.pm&&s.pm!='Cash'&&!s.ver).length})</button><button class=secondary onclick="go('intake')">Add stock invoice</button><button class=secondary onclick="go('alerts')">Review alerts (${notes().length})</button><button class=secondary onclick="dayRep()">Share today's report</button><button class=secondary onclick="openSet()">Settings &amp; backup</button></div></div>`:''}<div class=card><h3>Recent sales</h3>${salesTbl(DB.sales.slice(-8).reverse())}</div>`},
+pos(){return`<h2>Accessories POS</h2><div class=card><input id=q placeholder="Search item or scan barcode (Enter adds)" oninput=pq() onkeydown="if(event.key=='Enter')pq(1)" autocomplete=off><div id=pres></div></div><div class=card><b>Quick items</b><br>${o(topItems(),x=>`<button class=pri onclick="addc(${x.id})" style="margin:4px 4px 0 0">${esc(x.n)}</button>`)}</div><div class=card><b>Rush? Save now, add details later</b><div class=fg><label>What was sold<input id=rn></label><label>Amount<input id=ra type=number></label></div><button class=pri onclick=rush()>Save rush sale</button></div><div class=card><table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th><th></th></tr>${o(cart,(x,i)=>`<tr><td>${esc(x.n)}</td><td><a onclick="cq(${i},-1)">−</a>${x.q}<a onclick="cq(${i},1)" style="margin-left:8px">+</a></td><td>${x.p}</td><td>${rs(x.q*x.p)}</td><td><a onclick="cart.splice(${i},1);render()">✕</a></td></tr>`)}</table><p><b>Subtotal ${rs(sm(cart,x=>x.q*x.p))}</b></p><div class=fg><label>Discount (Rs.)<input id=dc type=number value=0></label><label>Customer<select id=cu><option value="">Walk-in</option>${o(DB.customers,c=>`<option>${esc(c.name)}</option>`)}</select></label><label>Paid (blank = full)<input id=pd type=number></label>${PAY('pmx','prf')}</div><button class=pri onclick=done()>Complete sale & print receipt</button></div>`},
+msale(){return`<h2>Mobile Sales</h2><div class=card><div class=fg><label>Handset in stock<select id=mi onchange="const m=DB.mobiles.find(x=>x.id==this.value);$('mp').value=m?m.price:''"><option value="">Choose handset</option>${o(DB.mobiles.filter(x=>x.st=='In stock'),m=>`<option value=${m.id}>${esc(m.model)} · ${m.imei} · ${m.kind}</option>`)}</select></label><label>Price (Rs.)<input id=mp type=number></label><label>Discount<input id=md type=number value=0></label><label>Customer name<input id=mc></label><label>Customer phone<input id=mt></label><label>Paid (blank = full)<input id=mq type=number></label><label>Warranty<input id=mw placeholder="e.g. 6 months"></label>${PAY('pmm','mrf')}</div><button class=pri onclick=doMsale()>Sell & print receipt</button></div><div class=card>${salesTbl(DB.sales.filter(x=>x.kind=='mobile').slice(-20).reverse())}</div>`},
+find(){return`<h2>Find Any Item</h2><div class=card><input id=fqi placeholder="IMEI, name, phone, barcode…" oninput=ff() value="${esc(fq)}" autocomplete=off></div><div id=fr></div>`},
+hist(){return`<h2>Sales History</h2><div class=card>${salesTbl(DB.sales.slice().reverse().slice(0,200))}</div>`},
+att(){const m=DB.att.filter(x=>x.u==me.n),l=m[m.length-1];return`<h2>Attendance</h2><div class=card><button class=pri onclick=punch()>${l&&!l.out?'Check out':'Check in'}</button></div><div class=card><table><tr><th>Employee</th><th>In</th><th>Out</th></tr>${o(DB.att.filter(x=>me.r=='owner'||x.u==me.n).slice(-60).reverse(),x=>`<tr><td>${esc(x.u)}</td><td>${ft(x.in)}</td><td>${x.out?ft(x.out):'working'}</td></tr>`)}</table></div>`},
+alerts(){return`<h2>Shop Alerts</h2><div class=card>${o(notes(),x=>`<p>${x}</p>`)||'All clear ✔'}</div>`},
+calc(){return`<h2>Calculator</h2><div class=card><input id=ce placeholder="e.g. 1500*3-200" onkeydown="if(event.key=='Enter')cc()"><button class=pri onclick=cc()>=</button><h2 id=cres></h2></div>`},
+rep(){const y=new Date().getFullYear(),mo=new Date().getMonth(),t0=rp==-1?+new Date(y,mo,1):rp==-2?+new Date(y,mo-1,1):rp?td()-(rp-1)*864e5:0,t1=rp==-2?+new Date(y,mo,1):1/0,f=a=>a.filter(x=>x.t>=t0&&x.t<t1),s=f(DB.sales).filter(x=>!x.rush),rev=sm(s,x=>x.total),gp=rev-sm(s,x=>sm(x.lines,l=>l.q*l.c)),cm=CR.reduce((z,k)=>z+sm(f(DB[k]),x=>x.com),0),rd=f(DB.repairs).filter(x=>x.status=='Delivered'),ri=sm(rd,x=>x.final||x.est),rc=sm(rd,x=>x.parts||0),rpi=ri-rc,inp=sm(f(DB.inst),x=>x.total-x.cost),ex=sm(f(DB.expenses),x=>x.amt),sl=sm(f(DB.salary),x=>x.amt);
+return`<h2>Reports</h2><div class=card><select onchange="rp=+this.value;render()">${o([[1,'Today'],[7,'Last 7 days'],[-1,'This month'],[-2,'Last month'],[30,'Last 30 days'],[0,'All time']],([a,b])=>`<option value=${a}${a==rp?' selected':''}>${b}</option>`)}</select><table>${o([['Sales',rev],['Profit on sales',gp],['Commissions (wallet, load, SIM…)',cm],['Repair income',ri],['Repair parts cost',-rc],['Repair profit',rpi],['Installment profit (plans made)',inp],['Expenses',-ex],['Staff salaries',-sl],['<b>Net profit</b>',gp+cm+rpi+inp-ex-sl]],([a,b])=>`<tr><td>${a}</td><td>${rs(b)}</td></tr>`)}</table></div><div class=card><h3>Expenses vs monthly budget</h3><table>${o(CATS,c=>{const a=sm(f(DB.expenses).filter(x=>x.cat==c),x=>x.amt),b=DB.budget[c]||0;return`<tr><td>${c}</td><td>${rs(a)}</td><td>${b?rs(b):'-'}</td><td class="${b&&a>b?'bad':''}">${b?Math.round(a/b*100)+'%':''}</td></tr>`})}</table></div><div class=card><a onclick=dayRep()>📤 Share today's report (WhatsApp)</a></div><div class=card><b>Export CSV</b><br>${o(['sales','purchases','expenses','repairs','mobiles','usedbuy','inst','customers','stock'],k=>`<a onclick="exp('${k}')">${k}</a>`)}</div>`},
+cash(){const t0=td(),cin=sm(DB.sales.filter(x=>x.t>=t0),x=>x.paid)+sm(DB.instpay.filter(x=>x.t>=t0),x=>x.amt)+sm(DB.repairs.filter(x=>x.t>=t0),x=>x.adv),ex=cin-sm(DB.expenses.filter(x=>x.t>=t0),x=>x.amt);return`<h2>Accounts & Cash Close</h2><div class=card><p>Cash in today ${rs(cin)} − expenses = <b>expected ${rs(ex)}</b></p><label>Actual cash counted<input id=ca type=number></label><button class=pri onclick="closeCash(${ex})">Save cash close</button></div><div class=card><table><tr><th>Date</th><th>Expected</th><th>Actual</th><th>Difference</th></tr>${o(DB.cashclose.slice().reverse(),c=>`<tr><td>${fd(c.t)}</td><td>${rs(c.ex)}</td><td>${rs(c.ac)}</td><td class="${c.ac<c.ex?'bad':''}">${rs(c.ac-c.ex)}</td></tr>`)}</table></div>`},
+set(){return`<h2>Settings</h2><div class=card><h3>Shop & receipt</h3><div class=fg><label>Shop name<input id=sn value="${esc(DB.shop)}"></label><label>Address<input id=sa value="${esc(DB.addr)}"></label><label>Phone<input id=sph value="${esc(DB.tel)}"></label><label>Receipt footer<input id=sf value="${esc(DB.foot)}"></label><label>Low-stock alert at<input id=sl type=number value=${DB.low}></label><label>Auto-print receipts<select id=sau><option value=1${DB.auto?' selected':''}>Yes</option><option value=0${DB.auto?'':' selected'}>No</option></select></label></div><button class=pri onclick=saveSet()>Save settings</button></div><div class=card><h3>Accounts (only the Owner can set passwords)</h3><table>${o(V.users,(x,i)=>`<tr><td>${esc(x.n)}</td><td>${x.r}</td><td><input id=np${i} type=password placeholder="New password" style="width:170px"> <a onclick="setPw(${i})">Set password</a>${x.r=='staff'?`<a onclick="rmUser(${i})">${armed=='u'+i?'Sure?':'Remove'}</a>`:''}</td></tr>`)}</table><div class=fg><label>New staff name<input id=un></label><label>Staff password (6+)<input id=up type=password></label></div><button class=pri onclick=addStaff()>Add staff</button></div><div class=card><h3>Extra windows</h3><p>Make your own register. Example: name "Warranty cards", fields "Customer, Item, Expiry".</p><div class=fg><label>Window name<input id=cn></label><label>Fields (comma separated)<input id=cf></label></div><button class=pri onclick=addWin()>Add window</button>${o(DB.custom,(c,i)=>`<p>${esc(c.t)}: ${esc(c.f.join(', '))} <a onclick="rmWin(${i})">${armed=='w'+i?'Sure?':'Remove'}</a></p>`)}</div><div class=card><h3>Wallpaper</h3>${o(Object.keys(WPS),k=>`<span class=sw title="${k}" style="background:${WPS[k]}" onclick="setWp('${k}')"></span>`)}<br>${window.Android?'':'<label>Upload your own picture<input type=file accept="image/*" onchange="upWp(this)"></label>'}<a onclick="setWp('')">Remove wallpaper</a>${window.Desktop?`<label>Printing on this computer<select onchange="localStorage.silent=this.value"><option value=1${localStorage.silent!='0'?' selected':''}>Automatic (default printer)</option><option value=0${localStorage.silent=='0'?' selected':''}>Ask me each time</option></select></label>`:''}</div><div class=card><h3>Shelf / rack map (auto placement)</h3><div class=fg>${o(DB.cats,(c,i)=>`<label>${esc(c)}<input id=rk${i} value="${esc(rackOf(c))}"></label>`)}</div><button class=pri onclick=saveRacks()>Save rack names</button></div><div class=card><h3>Commission rate (%): used automatically when staff add transactions</h3><div class=fg>${o(['load','packages','telecom','jazzcash','easypaisa','transactions'],k=>`<label>${esc(getR(k)[0])}<input id=cr_${k} type=number step=0.01 value="${DB.rates[k]||''}"></label>`)}</div><button class=pri onclick=saveRates()>Save rates</button></div><div class=card><h3>Monthly budget</h3><div class=fg>${o(CATS,(c,i)=>`<label>${c}<input id=bg${i} type=number value=${DB.budget[c]||''}></label>`)}</div><button class=pri onclick=saveBudget()>Save budget</button></div><div class=card><h3>Owner recovery key</h3><p>${V.rec?'A recovery key exists.':'No recovery key yet.'} Only the person holding this key can reset a forgotten Owner password.</p><button class=pri onclick=newRec()>${V.rec?'Replace':'Create'} recovery key</button></div><div class=card><h3>Backup (encrypted)</h3><button class=pri onclick="share('backup.txt',localStorage.vault)">Share backup</button><textarea id=rt rows=3 placeholder="Paste a backup here to restore"></textarea><button class=pri onclick=restore()>${armed=='r'?'Tap again: replaces ALL data':'Restore backup'}</button><p>Cloud sync: OFF. This app has no internet permission.</p></div><div class=card style="overflow:auto"><h3>Employee activity</h3><table>${o(DB.audit.slice(-100).reverse(),a=>`<tr><td>${ft(a.t)}</td><td>${esc(a.u)}</td><td>${esc(a.a)}</td></tr>`)}</table></div>`}};
+const go=t=>{tab=t;armed='';editing=null;render()};
+function pq(en){const q=$('q').value.trim().toLowerCase(),m=q?DB.stock.filter(x=>x.q>0&&(x.n.toLowerCase().includes(q)||x.bar==q)).slice(0,8):[],ex=q&&DB.stock.find(x=>x.bar&&x.bar==q&&x.q>0);if(en&&(ex||m.length==1))return addc((ex||m[0]).id);$('pres').innerHTML=o(m,x=>`<button class=pri onclick="addc(${x.id})" style="margin:4px 4px 0 0">${esc(x.n)} · ${rs(x.p)} · ${x.q} left</button>`)}
+function addc(id){const s=DB.stock.find(x=>x.id==id),c=cart.find(x=>x.id==id);if(c){if(c.q<s.q)c.q++}else cart.push({id,n:s.n,q:1,p:s.p,c:s.c});render()}
+const cq=(i,d)=>{const x=cart[i],s=DB.stock.find(y=>y.id==x.id);x.q=Math.min(s.q,Math.max(1,x.q+d));render()};
+async function done(){if(!cart.length)return msg('The cart is empty.');const d=nz('dc'),sub=sm(cart,x=>x.q*x.p),tot=Math.max(0,sub-d),paid=$('pd').value===''?tot:nz('pd'),pm=v('pmx');if(paid<tot&&!v('cu'))return msg('Choose the customer for a credit sale.');if(paid>tot)return msg('Paid is more than the total.');
+for(const x of cart){const it=DB.stock.find(s=>s.id==x.id);if(!it||it.q<x.q)return msg('Not enough stock: '+x.n)}
+cart.forEach(x=>{DB.stock.find(s=>s.id==x.id).q-=x.q});const s={id:DB.seq++,t:Date.now(),kind:'pos',lines:cart.map(x=>({i:x.n,q:x.q,p:x.p,c:x.c,sid:x.id})),disc:d,total:tot,paid,cust:v('cu'),pm,ref:v('prf'),ver:pm=='Cash'?1:0,by:me.n};DB.sales.push(s);cart=[];log('Sale S'+s.id+' '+tot);await save();render();msg('Sale saved');if(DB.auto)printSale(s)}
+async function doMsale(){const m=DB.mobiles.find(x=>x.id==v('mi')),p=nm('mp'),d=nz('md');if(!m||isNaN(p)||d>p)return msg('Choose a handset and a valid price.');const tot=p-d,paid=$('mq').value===''?tot:nz('mq');m.st='Sold';const s={id:DB.seq++,t:Date.now(),kind:'mobile',lines:[{i:m.model+' (IMEI '+m.imei+')',q:1,p,c:m.cost,mid:m.id}],disc:d,total:tot,paid,cust:v('mc'),ph:v('mt'),warr:v('mw'),pm:v('pmm'),ref:v('mrf'),ver:v('pmm')=='Cash'?1:0,by:me.n};DB.sales.push(s);log('Mobile sold IMEI '+m.imei);await save();render();msg('Sold');if(DB.auto)printSale(s)}
+function ff(){const q=$('fqi').value.trim().toLowerCase(),ow=me.r=='owner';fq=q;if(q.length<2){$('fr').innerHTML='';return}const h=[];for(const k of ow?['stock','mobiles','customers','repairs','sales','usedbuy','inst']:['stock','mobiles','customers','repairs','sales'])for(const r of DB[k])if(JSON.stringify(r).toLowerCase().includes(q))h.push([k,r]);
+$('fr').innerHTML='<div class=card>'+(h.slice(0,30).map(([k,r])=>`<p><b>${k}</b> ${esc(Object.entries(r).filter(([a,x])=>typeof x!='object'&&!['id','t','by'].includes(a)&&(ow||!['c','cost'].includes(a))).map(e=>e[1]).join(' · '))}</p>`).join('')||'No match')+'</div>'}
+const cc=()=>{const e=$('ce').value;let r='Use numbers and + - * / ( ) only';if(/^[\d+\-*/().\s%]+$/.test(e))try{r=Function('"use strict";return('+e.replace(/%/g,'/100')+')')()}catch(x){r='Error'}$('cres').textContent=r};
+async function punch(){const m=DB.att.filter(x=>x.u==me.n),l=m[m.length-1];if(l&&!l.out)l.out=Date.now();else DB.att.push({id:DB.seq++,u:me.n,in:Date.now()});log('Attendance');await save();render()}
+async function closeCash(ex){if($('ca').value==='')return msg('Enter the counted cash.');DB.cashclose.push({id:DB.seq++,t:Date.now(),ex,ac:+$('ca').value,by:me.n});log('Cash close');await save();render()}
+async function saveSet(){if(!v('sn'))return;Object.assign(DB,{shop:v('sn'),addr:v('sa'),tel:v('sph'),foot:v('sf'),low:nz('sl')||3,auto:+$('sau').value});log('Settings saved');await save();render()}
+async function setPw(i){const u=V.users[i],p=$('np'+i).value;if(p.length<(u.r=='owner'?8:6))return msg('Password too short (owner 8+, staff 6+).');V.users[i]=await mkUser(u.n,u.r,p);if(u===me)me=V.users[i];log('Password set for '+u.n);await save();render();msg('Password updated for '+u.n)}
+async function addStaff(){const n=v('un'),p=$('up').value;if(!n||p.length<6||V.users.some(u=>u.n.toLowerCase()==n.toLowerCase()))return msg('Need a unique name and a 6+ character password.');V.users.push(await mkUser(n,'staff',p));log('Staff added: '+n);await save();render()}
+async function rmUser(i){if(armed!='u'+i){armed='u'+i;return render()}if(V.users[i].r!='staff')return;log('Staff removed: '+V.users[i].n);V.users.splice(i,1);armed='';await save();render()}
+async function addWin(){const t=v('cn'),f=v('cf').split(',').map(x=>x.trim()).filter(Boolean).slice(0,8);if(!t||!f.length)return msg('Enter a name and at least one field.');const k='x'+DB.seq++;DB.custom.push({k,t,f});DB[k]=[];log('Window added: '+t);await save();render()}
+async function rmWin(i){if(armed!='w'+i){armed='w'+i;return render()}DB.custom.splice(i,1);armed='';await save();render()}
+async function restore(){if(armed!='r'){armed='r';return render()}armed='';try{const t=$('rt').value.trim(),b=JSON.parse(t);if(b.v!==1||!b.db||!Array.isArray(b.users)||!b.users.every(u=>u.n&&u.s&&u.w))throw 0;localStorage.setItem('vault',t);lock()}catch(e){msg('Not a valid backup.')}}
+function exp(k){const a=DB[k].map(r=>r.lines?{...r,lines:r.lines.map(l=>l.i+' x'+l.q).join('; ')}:r);if(!a.length)return msg('Nothing to export');const h=[...new Set(a.flatMap(Object.keys))],q=x=>{x=String(x??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};share(k+'.csv',[h.join(','),...a.map(r=>h.map(c=>q(r[c])).join(','))].join('\n'))}
+async function share(n,t){if(DB){log('Export '+n);await save()}if(window.Android&&window.Android.share)window.Android.share(n,t);else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click()}}
+
+let chat=[],voice=1,custMode=false;
+const PAY=(a,b)=>`<label>Payment<select id=${a}>${o(['Cash','JazzCash','Easypaisa','Bank / Raast QR','Card'],x=>`<option>${x}</option>`)}</select></label><label>Txn / reference<input id=${b}></label>`;
+const bal=c=>sm(DB.sales.filter(s=>s.cust==c.name&&!s.rush),s=>s.total-s.paid)-sm(DB.cpay.filter(x=>x.cust==c.name),x=>x.amt);
+XT.customers=[['Balance','Collect'],r=>{const b=bal(r);return[`<span class="${b>0?'bad':''}">${rs(b)}</span>`,b>0?`<input id=rc${r.id} type=number style="width:90px"> <a onclick="payC(${r.id})">Receive</a><a onclick="remind(${r.id})">Remind</a>`:'']}];
+async function payC(id){const c=DB.customers.find(x=>x.id==id),a=nz('rc'+id),b=bal(c);if(!a||a>b)return msg('Enter an amount up to '+rs(b));DB.cpay.push({id:DB.seq++,t:Date.now(),cust:c.name,amt:a,by:me.n});log('Received '+a+' from '+c.name);await save();render();if(DB.auto)pr(rcpt('PAYMENT RECEIVED','K'+c.id,kv([['Customer',c.name],['Received',rs(a)],['Balance left',rs(b-a)]])))}
+const remind=id=>{const c=DB.customers.find(x=>x.id==id);share('reminder.txt',`Assalam o Alaikum ${c.name}, ${DB.shop} se: aap ka Rs ${bal(c)} baqaya hai. Meharbani karke ada kar dein. Shukriya.`)};
+function notes(){const ow=me.r=='owner',L=[],t7=Date.now()-7*864e5;
+DB.sales.filter(s=>s.rush).forEach(s=>L.push(`⚡ Rush entry needs the real sale: ${esc(s.lines[0].i)} ${rs(s.total)} (${esc(s.by)}) <a onclick="resolve(${s.id})">Done</a>`));
+DB.stock.filter(x=>x.q<=DB.low).forEach(x=>L.push(`📦 Low stock: ${esc(x.n)} (${x.q})`));
+DB.repairs.filter(x=>x.status!='Delivered').forEach(x=>L.push(`🔧 Repair ${esc(x.status)}: ${esc(x.model)} — ${esc(x.cust)}`));
+DB.customers.forEach(c=>{if(bal(c)>0&&DB.sales.some(s=>s.cust==c.name&&s.total>s.paid&&s.t<t7))L.push(`💸 ${esc(c.name)} owes ${rs(bal(c))} (over 7 days)`)});
+if(!ow)return L;
+Object.entries(DB.invoices.reduce((a,i)=>{const k=i.sup||'Supplier';a[k]=(a[k]||0)+i.total-i.paid;return a},{})).filter(e=>e[1]>0).forEach(e=>L.push(`🏭 Pay supplier ${esc(e[0])}: ${rs(e[1])}`));
+secAl().forEach(x=>L.push('<span class=bad>🛡 '+esc(x)+'</span>'));overdue().forEach(p=>L.push(`<span class=bad>🗓 Installment overdue: ${esc(p.cust)}</span>`));
+DB.sales.filter(s=>s.pm&&s.pm!='Cash'&&!s.ver).forEach(s=>L.push(`🏦 Verify ${esc(s.pm)} ${rs(s.paid)} S${s.id} (${esc(s.by)}) ref ${esc(s.ref||'none')} <a onclick="verify(${s.id})">Verified</a>`));
+DB.sales.filter(s=>s.t>t7&&!s.rush&&s.lines.some(l=>l.p<l.c)).forEach(s=>L.push(`<span class=bad>⚠ Sold below cost: S${s.id} by ${esc(s.by)}</span>`));
+DB.sales.filter(s=>s.t>t7&&s.disc>0&&s.disc>(s.total+s.disc)*.1).forEach(s=>L.push(`⚠ Big discount ${rs(s.disc)} on S${s.id} by ${esc(s.by)}`));
+DB.cashclose.filter(c=>c.t>t7&&c.ac<c.ex).forEach(c=>L.push(`<span class=bad>💵 Cash short ${rs(c.ex-c.ac)} on ${fd(c.t)}</span>`));
+DB.returns.filter(x=>x.status=='Open').forEach(x=>L.push(`↩ Open ${esc(x.type)}: ${esc(x.item)}`));
+V.users.filter(u=>u.r=='staff'&&!DB.att.some(a=>a.u==u.n&&a.in>=td())).forEach(u=>L.push(`🕘 No attendance today: ${esc(u.n)}`));
+return L}
+async function resolve(id){DB.sales=DB.sales.filter(x=>x.id!=id);log('Rush entry S'+id+' replaced by the real sale');await save();render()}
+async function verify(id){if(me.r!='owner')return;DB.sales.find(x=>x.id==id).ver=1;log('Verified payment S'+id);await save();render()}
+async function rush(){const a=nz('ra'),n=v('rn');if(!a||!n)return msg('Enter what was sold and the amount.');const s={id:DB.seq++,t:Date.now(),kind:'rush',rush:1,lines:[{i:'RUSH: '+n,q:1,p:a,c:0}],disc:0,total:a,paid:a,pm:'Cash',ver:1,cust:'',by:me.n};DB.sales.push(s);log('Rush sale S'+s.id+' '+a);await save();render();msg('Saved. It stays in Alerts until the real sale is entered.')}
+const topItems=()=>{const c={};DB.sales.forEach(s=>s.lines.forEach(l=>{c[l.i]=(c[l.i]||0)+l.q}));return DB.stock.filter(x=>x.q>0).sort((a,b)=>(c[b.n]||0)-(c[a.n]||0)).slice(0,10)};
+function applyView(){const d=localStorage.view=='d';$('vp').content=d?'width=device-width,initial-scale=1':'width=device-width,initial-scale=1,maximum-scale=1';document.body.classList.toggle('desk',d)}
+function toggleView(){localStorage.view=localStorage.view=='d'?'m':'d';applyView();render()}
+async function saveBudget(){CATS.forEach((c,i)=>{DB.budget[c]=nz('bg'+i)});log('Budget saved');await save();render();msg('Budget saved')}
+function dayRep(){const t0=td(),s=DB.sales.filter(x=>x.t>=t0&&!x.rush),rev=sm(s,x=>x.total),gp=rev-sm(s,x=>sm(x.lines,l=>l.q*l.c)),ex=sm(DB.expenses.filter(x=>x.t>=t0),x=>x.amt),cash=sm(s.filter(x=>(x.pm||'Cash')=='Cash'),x=>x.paid),dig=sm(s.filter(x=>(x.pm||'Cash')!='Cash'),x=>x.paid),cm=comm(t0);share('daily-report.txt',[`${DB.shop} — ${fd(Date.now())}`,`Bills: ${s.length}`,`Sales: ${rs(rev)}`,`Cash: ${rs(cash)} | Digital: ${rs(dig)} | Credit given: ${rs(rev-cash-dig)}`,`Profit on sales: ${rs(gp)}`,`Commission: ${rs(cm)}`,`Expenses: ${rs(ex)}`,`Net today: ${rs(gp+cm-ex)}`,`Open alerts: ${notes().length}`].join('\n'))}
+const STOP=/\b(hai|hain|kya|kahan|kidhar|ka|ki|ke|ko|aap|ap|apke|paas|price|rate|qeemat|dikhao|do|mil|raha|rahi|nahi|the|is|are|there|any|have|you|where|me|tell|show|please|ye|wo|available)\b/g;
+function find2(q){const w=q.toLowerCase().replace(STOP,' ').split(/\s+/).filter(x=>x.length>1);if(!w.length)return[];return[...DB.stock.filter(x=>x.q>0).map(x=>({n:x.n,q:x.q,p:x.p,loc:x.loc,s:[x.n,x.brand,x.bar].join(' ')})),...DB.mobiles.filter(x=>x.st=='In stock').map(x=>({n:x.model+' ('+x.kind+')',q:1,p:x.price,loc:x.loc,s:[x.model,x.imei,x.kind].join(' ')}))].filter(x=>w.every(k=>x.s.toLowerCase().includes(k)))}
+function brain(q){const t=q.toLowerCase(),ow=me.r=='owner',t0=td();
+if(/udhaar|baqaya|balance|khata|baki/.test(t)){const c=DB.customers.find(c=>t.includes(c.name.toLowerCase()));if(c)return`${c.name} owes ${rs(bal(c))}.`;const d=DB.customers.filter(c=>bal(c)>0).slice(0,5);return d.length?'Pending: '+d.map(c=>c.name+' '+rs(bal(c))).join(', '):'Nobody owes anything.'}
+if(/low stock|kam stock|khatam/.test(t)){const l=DB.stock.filter(x=>x.q<=DB.low);return l.length?'Low stock: '+l.map(x=>x.n+' ('+x.q+')').join(', '):'No low stock.'}
+if(/repair/.test(t)){const r=DB.repairs.filter(x=>x.status!='Delivered'&&(t.includes(String(x.cust).toLowerCase())||t.includes(String(x.model).toLowerCase())));return r.length?r.map(x=>`${x.model} of ${x.cust}: ${x.status}`).join('. '):'No open repair found for that.'}
+if(/profit|munafa|sale|bikri|installment|qist/.test(t)){if(!ow)return'Sorry, that is for the owner only.';const s=DB.sales.filter(x=>x.t>=t0&&!x.rush);if(/installment|qist/.test(t))return overdue().length+' installments are overdue.';if(/profit|munafa/.test(t))return'Profit on sales today: '+rs(sm(s,x=>x.total-sm(x.lines,l=>l.q*l.c)));return'Sales today: '+rs(sm(s,x=>x.total))+' in '+s.length+' bills.'}
+const r=find2(q);return r.length?r.slice(0,4).map(x=>`${x.n}: ${x.q>1?x.q+' available':'available'}, ${rs(x.p)}${x.loc?', kept at '+x.loc:''}`).join('. '):'I could not find that. Check the spelling or ask the owner.'}
+function speak(t){if(window.Android&&window.Android.speak)window.Android.speak(t,'en-IN');else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(t);u.lang='en-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}}
+function askGo(){const q=$('aq').value.trim();if(!q)return;const a=brain(q);chat.push([q,a]);render();if(voice)speak(a)}
+P.ask=()=>`<h2>🤖 Shop Assistant</h2><div class=card><p>Ask in English or Roman Urdu: "iPad hai?", "charger kahan hai", "Ali ka udhaar", "low stock". Tip: tap the 🎤 on your keyboard to speak.</p><input id=aq placeholder="Ask me…" onkeydown="if(event.key=='Enter')askGo()" autocomplete=off><button class=pri onclick=askGo()>Ask</button> <a onclick="voice=!voice;render()">🔊 Voice ${voice?'on':'off'}</a> <a onclick="custMode=true;render()">Customer mode</a></div>${o(chat.slice(-8).reverse(),([q,a])=>`<div class=card><b>${esc(q)}</b><br>${esc(a)}</div>`)}`;
+P.hub=()=>`<h2>Welcome, ${esc(me.n)}</h2><div class=g>${o([['pos','🛒','New Sale'],['msale','📱','Mobile Sale'],['usedbuy','♻️','Buy Used Phone'],['repairs','🔧','Repairs'],['find','🔎','Find Item'],['ask','🤖','Ask Assistant'],['customers','📒','Customers & Udhaar'],['jazzcash','💳','JazzCash'],['alerts','🔔','Alerts']],([k,i,l])=>`<button class=tile onclick="go('${k}')"><span>${i}</span>${l}</button>`)}</div>`;
+function custAsk(){const q=$('cq2').value,r=find2(q);$('cans').innerHTML=q.length<2?'':o(r.slice(0,5),x=>`<div class=card><b>${esc(x.n)}</b><br>${rs(x.p)} · Available${x.loc?' · '+esc(x.loc):''}</div>`)||'<div class=card>Not found — please ask our staff.</div>'}
+async function custExit(){try{await unseal(await kek($('cx').value,ub(me.s)),me.w);custMode=false;render()}catch(e){msg('Wrong password.')}}
+async function mkRec(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',k=[...crypto.getRandomValues(new Uint8Array(20))].map(x=>A[x%32]).join(''),sl=crypto.getRandomValues(new Uint8Array(16));V.rec={s:b64(sl),w:await seal(await kek(k,sl),raw)};return k.match(/.{4}/g).join('-')}
+async function newRec(){const k=await mkRec();await save();log('Recovery key created');showKey(k,1)}
+async function doReset(){const p=$('np1').value;if(p.length<8)return msg('New password must be 8+ characters.');try{const k=$('rk').value.replace(/[\s-]/g,'').toUpperCase();raw=await unseal(await kek(k,ub(V.rec.s)),V.rec.w);dek=await impDek(raw);DB=Object.assign(newDB(''),JSON.parse(D.decode(await unseal(dek,V.db))));const i=V.users.findIndex(u=>u.r=='owner');V.users[i]=me=await mkUser(V.users[i].n,'owner',p);localStorage.fails=0;log('Owner password reset with recovery key');await save();start()}catch(e){msg('Wrong recovery key.')}}
+applyView();
+
+const CATS0=['Headphones & Earphones','Mobile phones','Chargers & Cables','Power banks','Cases & Covers','Screen protectors','Smart watches','Speakers','Memory cards & USB','Spare parts','Other'];
+const WPS={Midnight:'linear-gradient(135deg,#0b1830,#2457a6)',Emerald:'linear-gradient(135deg,#063b2c,#13845b)',Sunset:'linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)',Ocean:'linear-gradient(135deg,#0f2027,#2c5364,#2ebf91)',Royal:'linear-gradient(135deg,#1e1b4b,#6d28d9)',Graphite:'linear-gradient(135deg,#111827,#4b5563)'};
+function applyWp(){const w=localStorage.wp||'',b=document.body.style;if(!w){b.background='';document.body.classList.remove('wp');return}b.background=w.startsWith('data:')?`url("${w}") center/cover fixed`:(WPS[w]||'');document.body.classList.add('wp')}
+const bigLogo=()=>LOGO.replace('width="40" height="40"','width="84" height="84"'),greet=()=>{const d=new Date(),h=d.getHours();return(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+' · '+d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})};
+function setWp(k){if(k)localStorage.wp=k;else localStorage.removeItem('wp');applyWp();render()}
+function upWp(i){const f=i.files[0];if(!f||!/^image\//.test(f.type))return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=Math.min(1,1600/Math.max(im.width,im.height));c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);try{localStorage.wp=c.toDataURL('image/jpeg',.8)}catch(e){return msg('Picture is too large.')}applyWp();render()};im.src=URL.createObjectURL(f)}
+let inv={sup:'',no:'',paid:'',lines:[]},ic='',ib='';
+const rackOf=c=>DB.rack[c]||(DB.rack[c]='Rack '+String.fromCharCode(65+Object.keys(DB.rack).length%26)+' · '+c);
+function keep(){inv.sup=v('isup');inv.no=v('ino');inv.paid=$('ipd').value}
+function addLine(){keep();const q=nm('iq'),c=nm('ic2'),p=nm('ip2'),n=v('inm');if(!n||!Number.isInteger(q)||q<1||isNaN(c)||isNaN(p))return msg('Enter item, quantity, cost and sale price.');
+let im=[];if(ic=='Mobile phones'){im=$('imei').value.split(/[\s,]+/).filter(Boolean);if(im.length!=q||im.some(x=>!/^\d{15}$/.test(x))||new Set(im).size!=q||im.some(x=>DB.mobiles.some(m=>m.imei==x)||inv.lines.some(l=>l.im.includes(x))))return msg('Enter exactly '+q+' different 15-digit IMEIs that are not already in stock.')}
+ib=v('ibr');inv.lines.push({cat:ic,brand:ib,n,q,c,p,im});render();$('inm').focus()}
+async function addCat(){keep();const n=v('ncat');if(!n||DB.cats.includes(n))return msg('Enter a new category name.');DB.cats.push(n);ic=n;rackOf(n);await save();render()}
+async function saveInv(){keep();if(!inv.lines.length)return msg('Add at least one item.');const tot=sm(inv.lines,l=>l.q*l.c),paid=parseFloat(inv.paid)||0;
+for(const l of inv.lines){const loc=rk2(l.cat,l.brand);
+if(l.cat=='Mobile phones')l.im.forEach(x=>DB.mobiles.push({id:DB.seq++,t:Date.now(),by:me.n,model:(l.brand+' '+l.n).trim(),imei:x,imei2:'',kind:'New',color:'',loc,cat:l.cat,cost:l.c,price:l.p,st:'In stock'}));
+else{let it=DB.stock.find(x=>x.n.toLowerCase()==l.n.toLowerCase()&&(x.brand||'').toLowerCase()==l.brand.toLowerCase());if(!it)DB.stock.push(it={id:DB.seq++,n:l.n,bar:'',brand:l.brand,q:0,c:l.c,p:l.p});it.q+=l.q;it.c=l.c;it.p=l.p;it.cat=l.cat;it.loc=loc}}
+DB.invoices.push({id:DB.seq++,t:Date.now(),sup:inv.sup,no:inv.no,total:tot,paid,lines:inv.lines.length,by:me.n});log('Invoice '+inv.no+' '+inv.sup+' '+tot+' ('+inv.lines.length+' lines)');inv={sup:'',no:'',paid:'',lines:[]};await save();tab='stock';render();msg('Stock saved and placed on racks.')}
+async function saveRacks(){DB.cats.forEach((c,i)=>{const x=$('rk'+i).value.trim().slice(0,60)||rackOf(c);if(DB.rack[c]!=x){DB.rack[c]=x;DB.stock.filter(y=>y.cat==c).forEach(y=>{y.loc=x});DB.mobiles.filter(y=>y.cat==c).forEach(y=>{y.loc=x})}});log('Rack map saved');await save();render();msg('Rack names saved')}
+P.intake=function(){if(!ic||!DB.cats.includes(ic))ic=DB.cats[0];return`<h2>Add Stock — Supplier Invoice</h2><div class=card><div class=fg><label>Supplier<input id=isup value="${esc(inv.sup)}"></label><label>Invoice no.<input id=ino value="${esc(inv.no)}"></label><label>Paid to supplier (Rs.)<input id=ipd type=number value="${esc(inv.paid)}"></label></div></div><div class=card><b>Add items one by one. Each goes to its own rack automatically.</b><div class=fg><label>Category<select id=icat onchange="keep();ic=this.value;render()">${o(DB.cats,c=>`<option${c==ic?' selected':''}>${esc(c)}</option>`)}</select></label><label>Brand<input id=ibr list=ibl value="${esc(ib)}"></label><label>Item / model<input id=inm oninput=smart() onkeydown="if(event.key=='Enter')$('iq').focus()"></label><label>Quantity<input id=iq type=number onkeydown="if(event.key=='Enter')$('ic2').focus()"></label><label>Cost each<input id=ic2 type=number onkeydown="if(event.key=='Enter')$('ip2').focus()"></label><label>Sale price each<input id=ip2 type=number onkeydown="if(event.key=='Enter')addLine()"></label>${ic=='Mobile phones'?'<label>IMEIs (one per line)<textarea id=imei rows=3></textarea></label>':''}</div><datalist id=ibl>${o([...new Set(DB.stock.map(x=>x.brand).filter(Boolean))],b=>`<option>${esc(b)}</option>`)}</datalist><button class=pri onclick=addLine()>Add to list</button> <input id=ncat placeholder="New category" style="width:170px;display:inline-block"> <a onclick=addCat()>＋ Add category</a></div><div class=card style="overflow:auto"><table><tr><th>Category</th><th>Item</th><th>Qty</th><th>Cost</th><th>Price</th><th>Goes to</th><th></th></tr>${o(inv.lines,(l,i)=>`<tr><td>${esc(l.cat)}</td><td>${esc(l.brand)} ${esc(l.n)}</td><td>${l.q}</td><td>${l.c}</td><td>${l.p}</td><td>${esc(rackOf(l.cat))}</td><td><a onclick="inv.lines.splice(${i},1);render()">✕</a></td></tr>`)}</table><p><b>Invoice total ${rs(sm(inv.lines,l=>l.q*l.c))}</b></p><button class=pri onclick=saveInv()>Save invoice &amp; place in stock</button></div>`};
+
+let dp=1,editing=null,pwCb=null;
+const NETS=['Jazz','Zong','Telenor','Ufone','SCOM','Other network'];
+const io=a=>[sm(a.filter(x=>/^In/.test(x.type)),x=>x.amt),sm(a.filter(x=>!/^In/.test(x.type)),x=>x.amt),sm(a,x=>x.com||0)];
+const accTbl=()=>{const ow=me.r=='owner',p0=dp?td()-(dp-1)*864e5:0,F=a=>a.filter(x=>x.t>=p0),rows=[['JazzCash',F(DB.jazzcash)],['Easypaisa',F(DB.easypaisa)],...BANKS.map(b=>[b,F(DB.transactions).filter(x=>(x.bank||'Other bank')==b)]).filter(r=>r[1].length||/^(Meezan|Easypaisa Merchant)/.test(r[0]))];return`<select onchange="dp=+this.value;render()" style="width:auto">${o([[1,'Today'],[7,'Last 7 days'],[0,'All time']],([a,b])=>`<option value=${a}${a==dp?' selected':''}>${b}</option>`)}</select><div style="overflow:auto"><table><tr><th>Account</th><th>Money in</th><th>Money out</th><th>Net</th>${ow?'<th>Commission</th>':''}</tr>${o(rows,([n,a])=>{const[i,u,c]=io(a);return`<tr><td>${n}</td><td>${rs(i)}</td><td>${rs(u)}</td><td>${rs(i-u)}</td>${ow?`<td>${rs(c)}</td>`:''}</tr>`})}</table></div>`};
+const loadTbl=()=>{const ow=me.r=='owner';return`<div style="overflow:auto"><table><tr><th>Network</th><th>Load added</th><th>Sold</th><th>Balance left</th><th>Commission</th></tr>${o(NETS,n=>{const a=sm(DB.loadin.filter(x=>x.net==n),x=>x.amt),z=sm(DB.load.filter(x=>x.net==n),x=>x.amt),b=a-z;return`<tr><td>${n}</td><td>${rs(a)}</td><td>${rs(z)}</td><td class="${b<500?'bad':''}">${rs(b)}</td><td>${ow?rs(sm(DB.load.filter(x=>x.net==n),x=>x.com)):'🔒'}</td></tr>`})}<tr><td>Packages</td><td></td><td>${rs(sm(DB.packages,x=>x.amt))}</td><td></td><td>${ow?rs(sm(DB.packages,x=>x.com)):'🔒'}</td></tr></table></div>`};
+P.load=()=>`<div class=card><h3>📶 Load wallet</h3>${loadTbl()}</div>`+G('load');
+P.jazzcash=()=>`<div class=card>${accTbl()}</div>`+G('jazzcash');
+P.easypaisa=()=>`<div class=card>${accTbl()}</div>`+G('easypaisa');
+P.transactions=()=>`<div class=card>${accTbl()}</div>`+G('transactions');
+P.expenses=()=>{const t0=td(),m0=+new Date(new Date().getFullYear(),new Date().getMonth(),1);return`<div class=g><div class=k>Expenses today<b>${rs(sm(DB.expenses.filter(x=>x.t>=t0),x=>x.amt))}</b></div><div class=k>Expenses this month<b>${rs(sm(DB.expenses.filter(x=>x.t>=m0),x=>x.amt))}</b></div></div>`+G('expenses')};
+XT.repairs=[['Profit'],r=>[me.r=='owner'?rs((r.final||r.est)-(r.parts||0)):'🔒']];
+function askPw(cb){pwCb=cb;const d=document.createElement('div');d.id='pwm';d.style.cssText='position:fixed;inset:0;background:#0009;z-index:99';d.innerHTML=`<div class=card style="max-width:360px;margin:20vh auto"><h3>🔒 Owner password</h3><p>Please confirm with your password.</p><input id=pwx type=password placeholder="Enter your password" onkeydown="if(event.key=='Enter')pwOk()"><button class=pri onclick=pwOk()>Confirm</button> <a onclick="$('pwm').remove()">Cancel</a><p><a onclick="$('pwm').remove();msg('Forgot it? Lock the app, tap Forgot owner password on the login screen and use your recovery key.')">Forgot password?</a></p><p id=pwe style="color:#c43d4b"></p></div>`;document.body.appendChild(d);$('pwx').focus()}
+async function pwOk(){try{await unseal(await kek($('pwx').value,ub(me.s)),me.w)}catch(e){$('pwe').textContent='Wrong password.';return}$('pwm').remove();const f=pwCb;pwCb=null;if(f)f()}
+function startEdit(k,id){editing={k,id};tab=k;render()}
+const ds=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function fillEdit(){if(!editing||editing.k!=tab)return;const r=DB[tab].find(x=>x.id==editing.id),d=getR(tab);if(!r||!d)return;d[1].forEach(([n,l,t=''])=>{const e=$('f_'+n);if(e&&t[0]!='h')e.value=t[0]=='d'&&typeof r[n]=='number'?ds(r[n]):(r[n]??'')})}
+function voidSale(id){if(me.r!='owner')return;askPw(async()=>{const s=DB.sales.find(x=>x.id==id);if(!s)return;s.lines.forEach(l=>{if(l.sid){const it=DB.stock.find(x=>x.id==l.sid);if(it)it.q+=l.q}if(l.mid){const m=DB.mobiles.find(x=>x.id==l.mid);if(m)m.st='In stock'}});DB.sales=DB.sales.filter(x=>x.id!=id);log('Voided sale S'+id+' '+rs(s.total));await save();render()})}
+async function saveRates(){['load','packages','telecom','jazzcash','easypaisa','transactions'].forEach(k=>{DB.rates[k]=nz('cr_'+k)});log('Commission rates saved');await save();render();msg('Rates saved')}
+const TRD=Object.fromEntries(`Home|ہوم|Home
+Dashboard|ڈیش بورڈ|Dashboard
+Shop Assistant|دکان اسسٹنٹ|Dukaan Assistant
+Accessories POS|ایکسیسریز سیل|Accessories Sale
+Mobile Sales|موبائل فروخت|Mobile Farokht
+Buy Used Phone|پرانا فون خریدیں|Purana Phone Kharidein
+Mobile Repairs|موبائل مرمت|Mobile Marammat
+Find Any Item|کوئی بھی چیز تلاش کریں|Cheez Talash Karein
+Product & Stock|مال اور اسٹاک|Maal aur Stock
+Add Stock (Invoice)|اسٹاک شامل کریں (بل)|Stock Shamil Karein (Bill)
+Purchase Orders|خریداری آرڈر|Khareedari Order
+Purchases & Suppliers|خریداری اور سپلائر|Khareedari aur Supplier
+Mobile Stock / IMEI|موبائل اسٹاک / IMEI|Mobile Stock / IMEI
+Installments|اقساط|Qistein
+Mobile Load|موبائل لوڈ|Mobile Load
+Load Wallet|لوڈ والٹ|Load Wallet
+Mobile Packages|موبائل پیکیج|Mobile Package
+SIM & Telecom|سم اور ٹیلی کام|SIM aur Telecom
+Money Transactions|رقم کی منتقلی|Paisa Transfer
+Customers|گاہک|Customers
+Daily Expenses|روزانہ اخراجات|Rozana Akhrajat
+Attendance|حاضری|Hazri
+Shop Alerts|دکان الرٹس|Dukaan Alerts
+Calculator|کیلکولیٹر|Calculator
+Returns & Warranty|واپسی اور وارنٹی|Wapsi aur Warranty
+Staff Salary|عملے کی تنخواہ|Staff Tankhwah
+Sales History|فروخت کی تاریخ|Sales History
+Reports|رپورٹس|Reports
+Accounts & Cash Close|اکاؤنٹس اور کیش کلوز|Accounts aur Cash Close
+Settings|ترتیبات|Settings
+🔒 Lock|🔒 لاک|🔒 Lock
+Save|محفوظ کریں|Save
+Update record|ریکارڈ اپڈیٹ کریں|Record Update Karein
+Edit|ترمیم|Edit
+Delete|حذف کریں|Delete
+Void|منسوخ بل|Void
+Print|پرنٹ|Print
+Cancel|منسوخ|Cancel
+Confirm|تصدیق|Confirm
+Unlock|کھولیں|Unlock
+Forgot owner password?|مالک کا پاس ورڈ بھول گئے؟|Owner ka password bhool gaye?
+Name|نام|Naam
+Phone|فون|Phone
+Amount|رقم|Raqam
+Quantity|مقدار|Miqdaar
+Category|زمرہ|Category
+Customer|گاہک|Customer
+Supplier|سپلائر|Supplier
+Balance|بقایا|Baqaya
+Status|حالت|Halat
+Commission|کمیشن|Commission
+Date|تاریخ|Tareekh
+Account|اکاؤنٹ|Account
+Money in|رقم آئی|Paisa Aya
+Money out|رقم گئی|Paisa Gaya
+Net|خالص|Net
+Network|نیٹ ورک|Network
+Load added|لوڈ ڈالا|Load Dala
+Sold|فروخت|Becha
+Balance left|بچا ہوا|Bacha Hua
+Sales today|آج کی فروخت|Aaj ki Sale
+Profit today|آج کا منافع|Aaj ka Munafa
+Expenses today|آج کے اخراجات|Aaj ke Akhrajat
+Expenses this month|اس مہینے کے اخراجات|Is Mahine ke Akhrajat
+Customers owe you|گاہکوں کے ذمے|Customers ka Udhaar
+You owe suppliers|سپلائر کا بقایا|Supplier ka Baqaya
+Low stock items|کم اسٹاک اشیاء|Kam Stock Items
+Repairs pending|زیر مرمت|Marammat Baqi
+Recent sales|حالیہ فروخت|Haliya Sales`.split('\n').map(l=>{const a=l.split('|');return[a[0],[a[1],a[2]]]}));
+function tr(){const L=localStorage.lang||'en';document.body.classList.toggle('rtl',L=='ur');document.body.dir=L=='ur'?'rtl':'ltr';if(L=='en')return;const i=L=='ur'?0:1,w=document.createTreeWalker($('app'),NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const t=n.nodeValue.trim();if(TRD[t])n.nodeValue=n.nodeValue.replace(t,TRD[t][i])}document.querySelectorAll('#app [placeholder]').forEach(e=>{const t=TRD[e.placeholder];if(t)e.placeholder=t[i]})}
+const langSel=()=>`<select onchange="setLang(this.value)" style="width:auto;margin:0 8px;padding:4px 6px">${o([['en','English'],['ur','اردو'],['ro','Roman']],([a,b])=>`<option value=${a}${(localStorage.lang||'en')==a?' selected':''}>${b}</option>`)}</select>`;
+function setLang(l){localStorage.lang=l;me?render():lock()}
+
+const AUTH=h=>`<div class=login><div class=loginbox>${h}</div></div>`;
+function showSetup(){app(AUTH(`<div class=brand>ABDULLAH MOBILE HUB</div><div class=sub>Set up your shop · create the Owner account</div><div class=field><label>Shop name</label><input id=sn value="ABDULLAH MOBILE HUB"></div><div class=field><label>Owner password (8+ characters)</label><input id=p1 type=password></div><div class=field><label>Repeat password</label><input id=p2 type=password></div><button onclick=setup()>Create secure shop</button><div class=hint>Write the password down. A recovery key is shown next. All data stays on this device.</div>`))}
+function showLogin(){app(AUTH(`<div class=brand>${esc(V.shop)}</div><div class=sub>${greet()}</div><div class=field><label>Username</label><select id=un>${o(V.users,u=>`<option${u.n==localStorage.lu?' selected':''}>${esc(u.n)}</option>`)}</select></div><div class=field><label>Password</label><input id=pw type=password autocomplete=off onkeydown="if(event.key=='Enter')login()"></div><button onclick=login()>Sign in</button><div class=hint><a onclick=showForgot()>Forgot owner password?</a> ${langSel()}<br>Software developed by Abu Huraira</div>`))}
+function showKey(k,back){app(AUTH(`<div class=brand>Recovery key</div><div class=sub>Write it on paper. It is the only way to reset a forgotten Owner password.</div><h2 style="letter-spacing:2px;word-break:break-all">${k}</h2><div class=field><label><input type=checkbox id=ok style="width:auto"> I have written it down</label></div><button onclick="$('ok').checked?${back?'render()':'start()'}:msg('Please write it down first.')">Continue</button>`))}
+function showForgot(){app(AUTH(`<div class=brand>Reset Owner password</div>${V.rec?`<div class=sub>Enter the recovery key saved at setup.</div><div class=field><label>Recovery key</label><input id=rk placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete=off></div><div class=field><label>New owner password (8+)</label><input id=np1 type=password></div><button onclick=doReset()>Reset password</button>`:'<div class=sub>No recovery key exists on this device, so the password cannot be reset here. Restore an earlier backup or reinstall (data is lost).</div>'}<div class=hint><a onclick=lock()>← Back to sign in</a></div>`))}
+function custView(){app(AUTH(`<div class=brand>${esc(DB.shop)}</div><div class=sub>Tell me what you are looking for. I will show the price and where it is kept.</div><div class=field><input id=cq2 placeholder="e.g. iPad, charger, Samsung A15" oninput=custAsk() onkeydown="if(event.key=='Enter')speak($('cans').innerText)" autocomplete=off></div><div id=cans></div><div class=hint><input id=cx type=password placeholder="Staff password to exit" style="width:60%"> <button class="small secondary" onclick=custExit()>Exit</button></div>`))}
+function splash(){app(AUTH(`<div class=brand>${esc(V&&V.shop||'ABDULLAH MOBILE HUB')}</div><div class=sub>Shop management · private &amp; offline</div><div class=bar><i></i></div>`));setTimeout(lock,1400)}
+const GL=[['Business Overview',[['home','▦','Dashboard',1],['stock','▤','Product & Stock',1],['stockrep','◫','Stock Reports',1],['salesrep','▥','Sales & Staff Reports',1],['expenses','＋','Expenses',1]]],
+['Sales Counter',[['find','⌕','Find Any Item'],['pos','▣','Accessories POS'],['msale','▣','Mobile Sales'],['usedbuy','▣','Buy Used Phone'],['repairs','🔧','Mobile Repairs'],['packages','▤','Mobile Packages'],['transactions','⇄','Money Transactions'],['customers','♙','Customers'],['dexp','＋','Daily Expenses'],['att','◷','Attendance'],['hist','◷','Sales History',1],['alerts','🔔','Shop Alerts'],['ask','🤖','Shop Assistant']]],
+['Digital Services',[['telecom','▤','SIM & Telecom'],['load','⇧','Mobile Load'],['jazzcash','◉','JazzCash'],['easypaisa','◉','Easypaisa']]],
+['Business Control',[['mobiles','▣','Mobile Stock / IMEI',1],['inst','▦','Installments',1],['intake','＋','Add Stock (Invoice)',1],['purchases','＋','Purchases & Suppliers',1],['orders','＋','Purchase Orders',1],['cash','▤','Accounts & Cash Close',1],['returns','↩','Returns & Warranty',1],['activity','◷','Employee Activity',1]]],
+['Owner Workspace',[['usedrec','▣','Used Phone Purchase Records',1],['rep','▥','Reports',1],['budget','▤','Budget & Expenses',1],['salary','◷','Staff Salary',1],['loadin','⇧','Load Wallet',1],['excel','▦','Excel Sheet',1],['cashless','◉','Cashless Payments',1],['online','▣','Online Store Control',1]]],
+['Administration',[['set','⚙','Settings',1]]]];
+const OWNK=new Set(GL.flatMap(g=>g[1]).filter(x=>x[3]).map(x=>x[0]));
+function render(){if(custMode)return custView();const ow=me.r=='owner',nv=GL.concat(DB.custom.length?[['Your windows',DB.custom.map(c=>[c.k,'▣',c.t])]]:[]);if(!ow&&OWNK.has(tab))tab='pos';const h=P[tab]?P[tab]():G(tab),cur=(nv.flatMap(g=>g[1]).find(x=>x[0]==tab)||[0,'',''])[2],ac=notes().length;
+app(`<div class=app style="display:block"><aside class=sidebar><div class=logo>${esc(DB.shop)}</div><div class=tag>MOBILES • ACCESSORIES • DIGITAL SERVICES</div><div class=nav>${o(nv,([g,it])=>{const w=it.filter(x=>ow||!x[3]);return w.length?`<div class=navlabel>${g}</div>`+o(w,x=>`<button class="${x[0]==tab?'active':''}" onclick="${x[0]=='set'?'openSet()':`go('${x[0]}')`}">${x[1]} &nbsp; <span>${x[2]}</span>${x[0]=='alerts'?` <span class="badge warn">${ac}</span>`:''}</button>`):''})}</div><div class=sidebarbottom>HUBOS · Abdullah Mobile Hub<br>${ow?'Owner access':'Staff access'} · ${esc(me.n)}</div></aside><main class=main><div class=topbar><div><div class=eyebrow>${esc(DB.shop)} · Workspace / ${esc(cur)}</div><div class=page-title>${esc(cur)}</div></div><div class=userpill><span id=netState>● Offline-ready</span> · <span id=syncState>Saved on this device</span> ${langSel()}<button class="small secondary" onclick=toggleCalc()>🧮</button><button class="small secondary" onclick=toggleView()>${localStorage.view=='d'?'📱 Mobile':'🖥 Desktop'}</button><button class="small secondary" onclick=lock()>🔒 Lock</button></div></div>${h}</main></div>`);applyView();fillEdit();if(tab=='pos'&&innerWidth>860)$('q').focus()}
+const openSet=()=>askPw(()=>go('set'));
+function toggleCalc(){let c=$('calcbox');if(c)return c.remove();c=document.createElement('div');c.id='calcbox';c.className='calcbox';c.innerHTML=P.calc();document.body.appendChild(c)}
+const KP=(a,b,n='')=>`<div class=card><div class=metric-label>${a}</div><div class=metric>${b}</div><div class=metric-note>${n}</div></div>`,GRD=a=>`<div class=grid>${a}</div>`,TW=(h,r)=>`<div class=tablewrap><table><tr>${o(h,x=>`<th>${x}</th>`)}</tr>${r}</table></div>`,P30=()=>Date.now()-30*864e5;
+P.dexp=()=>P.expenses();P.usedrec=()=>G('usedbuy');
+P.stockrep=()=>{const hs=DB.mobiles.filter(x=>x.st=='In stock'),cat={},sold=new Set();DB.sales.filter(x=>x.t>P30()).forEach(x=>x.lines.forEach(l=>sold.add(l.i)));DB.stock.forEach(x=>{const c=x.cat||'Uncategorised',a=cat[c]=cat[c]||[0,0,0];a[0]+=x.q;a[1]+=x.q*x.c;a[2]+=x.q*x.p});
+return GRD(KP('Products',DB.stock.length,'in catalogue')+KP('Units in stock',sm(DB.stock,x=>x.q)+hs.length,'accessories + handsets')+KP('Stock at cost',rs(sm(DB.stock,x=>x.q*x.c)+sm(hs,x=>x.cost)),'owner view')+KP('Stock at sale price',rs(sm(DB.stock,x=>x.q*x.p)+sm(hs,x=>x.price)),'expected value'))+`<div class=sectionhead><h3>By category</h3><button class="small secondary" onclick="exp('stock')">Export CSV</button></div>`+TW(['Category','Units','At cost','At sale price'],o(Object.entries(cat),([c,a])=>`<tr><td>${esc(c)}</td><td>${a[0]}</td><td>${rs(a[1])}</td><td>${rs(a[2])}</td></tr>`))+`<div class=sectionhead><h3>Low or out of stock</h3></div>`+TW(['Item','Left','Shelf'],o(DB.stock.filter(x=>x.q<=DB.low),x=>`<tr><td>${esc(x.n)}</td><td><span class="badge ${x.q?'warn':'out'}">${x.q}</span></td><td>${esc(x.loc||'')}</td></tr>`))+`<div class=sectionhead><h3>Slow moving: no sale in 30 days</h3></div>`+TW(['Item','Units','Value at cost'],o(DB.stock.filter(x=>x.q>0&&!sold.has(x.n)),x=>`<tr><td>${esc(x.n)}</td><td>${x.q}</td><td>${rs(x.q*x.c)}</td></tr>`))};
+let sp=7,af='',xs='sales';
+P.salesrep=()=>{const t0=sp?td()-(sp-1)*864e5:0,s=DB.sales.filter(x=>x.t>=t0&&!x.rush),by={},top={},day={};s.forEach(x=>{const b=by[x.by]=by[x.by]||[0,0,0];b[0]++;b[1]+=x.total;b[2]+=x.total-sm(x.lines,l=>l.q*l.c);x.lines.forEach(l=>{top[l.i]=(top[l.i]||0)+l.q*l.p});const d=fd(x.t);day[d]=(day[d]||0)+x.total});const mx=Math.max(1,...Object.values(day));
+return`<div class=toolbar><select onchange="sp=+this.value;render()" style="max-width:190px">${o([[1,'Today'],[7,'Last 7 days'],[30,'Last 30 days'],[0,'All time']],([a,b])=>`<option value=${a}${a==sp?' selected':''}>${b}</option>`)}</select></div>`+GRD(KP('Sales',rs(sm(s,x=>x.total)),s.length+' bills')+KP('Profit on sales',rs(sm(s,x=>x.total-sm(x.lines,l=>l.q*l.c))),'owner only'))+`<div class=sectionhead><h3>By employee</h3></div>`+TW(['Employee','Bills','Sales','Profit'],o(Object.entries(by),([n,a])=>`<tr><td>${esc(n)}</td><td>${a[0]}</td><td>${rs(a[1])}</td><td>${rs(a[2])}</td></tr>`))+`<div class=sectionhead><h3>Daily sales</h3></div><div class=card>${o(Object.entries(day),([d,x])=>`<div style="display:flex;gap:10px;align-items:center;margin:5px 0"><span style="width:90px">${d}</span><span style="height:12px;border-radius:6px;background:var(--blue);width:${Math.round(x/mx*100)}%"></span><b>${rs(x)}</b></div>`)}</div><div class=sectionhead><h3>Top items</h3></div>`+TW(['Item','Sales'],o(Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,10),([n,x])=>`<tr><td>${esc(n)}</td><td>${rs(x)}</td></tr>`))};
+P.activity=()=>{const m0=+new Date(new Date().getFullYear(),new Date().getMonth(),1),at={};DB.att.filter(a=>a.in>=m0).forEach(a=>{const e=at[a.u]=at[a.u]||[0,0];e[0]++;e[1]+=a.out?(a.out-a.in)/36e5:0});
+return`<div class=toolbar><select onchange="af=this.value;render()" style="max-width:220px"><option value="">All employees</option>${o(V.users,u=>`<option${u.n==af?' selected':''}>${esc(u.n)}</option>`)}</select></div><div class=sectionhead><h3>Attendance this month</h3></div>`+TW(['Employee','Days present','Hours'],o(Object.entries(at),([n,a])=>`<tr><td>${esc(n)}</td><td>${a[0]}</td><td>${a[1].toFixed(1)}</td></tr>`))+`<div class=sectionhead><h3>Activity log</h3></div>`+TW(['Time','Employee','Action'],o(DB.audit.filter(a=>!af||a.u==af).slice(-300).reverse(),a=>`<tr><td>${ft(a.t)}</td><td>${esc(a.u)}</td><td>${esc(a.a)}</td></tr>`))};
+P.budget=()=>{const m0=+new Date(new Date().getFullYear(),new Date().getMonth(),1),ex=DB.expenses.filter(x=>x.t>=m0);return`<div class=notice>Set a monthly limit for each category. Spending above the limit turns red.</div>`+TW(['Category','Monthly budget','Spent this month','Left','Used'],o(CATS,(c,i)=>{const a=sm(ex.filter(x=>x.cat==c),x=>x.amt),b=DB.budget[c]||0;return`<tr><td>${c}</td><td><input id=bg${i} type=number value="${b||''}" style="width:130px"></td><td>${rs(a)}</td><td class="${b&&a>b?'bad':''}">${b?rs(b-a):'-'}</td><td>${b?`<span class="badge ${a>b?'out':a>b*.8?'warn':'ok'}">${Math.round(a/b*100)}%</span>`:''}</td></tr>`}))+`<p><button onclick=saveBudget()>Save budget</button></p>`+G('expenses')};
+const pst=s=>s.ver&&!s.pstat?'Confirmed':(s.pstat||'Pending');
+async function setPs(id,st){const s=DB.sales.find(x=>x.id==id);s.pstat=st;s.ver=1;log('Payment S'+id+' → '+st);await save();render()}
+async function savePay(){DB.pay={jc:v('pjc'),ep:v('pep'),bank:v('pbk'),raast:v('prs'),show:+$('psh').value};log('Payment accounts saved');await save();render();msg('Saved')}
+function upQr(i){const f=i.files[0];if(!f||!/^image\//.test(f.type))return;const im=new Image();im.onload=async()=>{const c=document.createElement('canvas'),z=Math.min(1,500/Math.max(im.width,im.height));c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);DB.qr=c.toDataURL('image/png');log('QR image saved');await save();render()};im.src=URL.createObjectURL(f)}
+const payBlock=()=>DB&&DB.pay&&DB.pay.show?`<div class=c style="margin-top:8px"><b>Pay digitally</b>${DB.pay.jc?'<br>JazzCash '+esc(DB.pay.jc):''}${DB.pay.ep?'<br>Easypaisa '+esc(DB.pay.ep):''}${DB.pay.bank?'<br>'+esc(DB.pay.bank):''}${DB.pay.raast?'<br>Raast '+esc(DB.pay.raast):''}${DB.qr?`<br><img src="${DB.qr}" width=110>`:''}</div>`:'';
+P.cashless=()=>{const d=DB.sales.filter(x=>x.pm&&x.pm!='Cash'&&!x.rush),cash=DB.sales.filter(x=>(x.pm||'Cash')=='Cash'&&!x.rush),by=k=>sm(d.filter(x=>pst(x)==k),x=>x.paid),p=DB.pay||{};
+return GRD(KP('Digital sales',rs(sm(d,x=>x.paid)),d.length+' payments')+KP('Confirmed',rs(by('Confirmed')),'verified by you')+KP('Pending verification',rs(by('Pending')),'screenshots are not proof')+KP('Cash sales',rs(sm(cash,x=>x.paid)),'for comparison'))+`<div class=notice>Confirm a payment only after you see it in your bank, JazzCash or Easypaisa app or statement. No bank API is connected to this app.</div>`+TW(['Date','Sale','Method','Amount','Reference','By','Status',''],o(d.slice().reverse().slice(0,200),x=>{const st=pst(x);return`<tr><td>${ft(x.t)}</td><td>S${x.id}</td><td>${esc(x.pm)}</td><td>${rs(x.paid)}</td><td>${esc(x.ref||'-')}</td><td>${esc(x.by)}</td><td><span class="badge ${st=='Confirmed'?'ok':st=='Pending'?'warn':'out'}">${st}</span></td><td><a onclick="setPs(${x.id},'Confirmed')">Confirm</a><a onclick="setPs(${x.id},'Failed')">Failed</a><a onclick="setPs(${x.id},'Refunded')">Refunded</a></td></tr>`}))+`<div class=sectionhead><h3>Receiving accounts (printed on receipts when enabled)</h3></div><div class=card><div class=formgrid><div class=field><label>JazzCash number</label><input id=pjc value="${esc(p.jc||'')}"></div><div class=field><label>Easypaisa number</label><input id=pep value="${esc(p.ep||'')}"></div><div class=field><label>Bank (name and IBAN)</label><input id=pbk value="${esc(p.bank||'')}"></div><div class=field><label>Raast ID</label><input id=prs value="${esc(p.raast||'')}"></div><div class=field><label>Print on receipts</label><select id=psh><option value=0${p.show?'':' selected'}>No</option><option value=1${p.show?' selected':''}>Yes</option></select></div>${window.Android?'':'<div class=field><label>Bank-issued QR picture</label><input type=file accept="image/*" onchange="upQr(this)"></div>'}</div><p><button onclick=savePay()>Save accounts</button> ${DB.qr?'<img src="'+DB.qr+'" width=70 style="vertical-align:middle">':''}</p></div>`};
+async function tgOn(k,id){const it=DB[k].find(x=>x.id==id);it.online=!it.online;await save();render()}
+function shareCat(txt){const a=[...DB.stock.filter(x=>x.online&&x.q>0).map(x=>[x.n+(x.brand?' ('+x.brand+')':''),x.p]),...DB.mobiles.filter(x=>x.online&&x.st=='In stock').map(x=>[x.model+' · '+x.kind,x.price])];if(!a.length)return msg('Tick some items first.');
+if(txt)share('price-list.txt',DB.shop+' price list\n'+a.map(x=>'• '+x[0]+' — '+rs(x[1])).join('\n')+'\n\n'+(DB.tel?'Call: '+DB.tel+'\n':'')+(DB.addr||''));
+else share('catalog.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(DB.shop)+'</title><body style="font-family:Segoe UI,Arial;background:#f3f6fb;margin:0"><div style="background:#10233f;color:#fff;padding:22px"><h1 style="margin:0">'+esc(DB.shop)+'</h1><div>'+esc(DB.tel||'')+' '+esc(DB.addr||'')+'</div></div><div style="max-width:720px;margin:auto;padding:16px">'+a.map(x=>'<div style="background:#fff;border:1px solid #e5eaf2;border-radius:12px;padding:14px;margin:8px 0;display:flex;justify-content:space-between"><b>'+esc(x[0])+'</b><span style="color:#2457a6;font-weight:700">'+rs(x[1])+'</span></div>').join('')+'</div></body>')}
+P.online=()=>{const rows=[...DB.stock.map(x=>['stock',x,x.n,x.p,x.q]),...DB.mobiles.filter(x=>x.st=='In stock').map(x=>['mobiles',x,x.model+' · '+x.kind,x.price,1])];return`<div class=notice>Works without internet. Tick the items you want to advertise, then share the price list on WhatsApp or save the catalog page and post it anywhere. Nothing is uploaded by this app.</div><div class=actions style="margin-bottom:12px"><button onclick="shareCat(1)">Share price list (text)</button><button class=secondary onclick="shareCat(0)">Download catalog page (.html)</button></div>`+TW(['Online','Item','Price','In stock'],o(rows,([k,x,n,p,q])=>`<tr><td><input type=checkbox style="width:auto" ${x.online?'checked':''} onchange="tgOn('${k}',${x.id})"></td><td>${esc(n)}</td><td>${rs(p)}</td><td>${q}</td></tr>`))};
+const flat=k=>k=='audit'?DB.audit.map(a=>({time:ft(a.t),user:a.u,action:a.a})):k=='sheet'?DB.sheet.map((r,i)=>({row:i+1,...Object.fromEntries(r.map((c,j)=>['col'+(j+1),c]))})):DB[k].map(r=>r.lines?{...r,lines:r.lines.map(l=>l.i+' x'+l.q).join('; ')}:r);
+function xls(k){const a=flat(k);if(!a.length)return msg('Nothing to export');const h=[...new Set(a.flatMap(Object.keys))];share(k+'.xls','<html><head><meta charset=utf-8></head><body><table border=1><tr>'+h.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+a.map(r=>'<tr>'+h.map(c=>'<td>'+esc(r[c])+'</td>').join('')+'</tr>').join('')+'</table></body></html>')}
+async function saveSheet(){DB.sheet=[...Array(8).keys()].map(i=>[...Array(5).keys()].map(j=>$('x'+i+'_'+j).value));log('Sheet saved');await save();msg('Sheet saved')}
+P.excel=()=>{const a=flat(xs).slice(-100),h=[...new Set(a.flatMap(Object.keys))],sh=DB.sheet.length?DB.sheet:[...Array(8)].map(()=>['','','','','']);return`<div class=toolbar><select onchange="xs=this.value;render()" style="max-width:220px">${o(['sales','purchases','expenses','repairs','mobiles','usedbuy','inst','customers','stock','att','audit'],k=>`<option${k==xs?' selected':''}>${k}</option>`)}</select><button onclick="xls(xs)">Download Excel (.xls)</button><button class=secondary onclick="exp(xs)">Download CSV</button></div>`+TW(h,o(a.reverse(),r=>`<tr>${o(h,c=>`<td>${esc(r[c])}</td>`)}</tr>`))+`<div class=sectionhead><h3>Quick sheet (saved on this device)</h3><span><button class="small secondary" onclick="saveSheet()">Save sheet</button> <button class="small secondary" onclick="xls('sheet')">Export</button></span></div><div class=extrascreen style="overflow:auto"><table class=excelgrid>${o(sh,(r,i)=>`<tr>${o(r,(c,j)=>`<td><input id=x${i}_${j} value="${esc(c)}"></td>`)}</tr>`)}</table></div>`};
+
+const WL={rep:'فون میں ڈیٹا ڈیلیٹ ہو جائے تو ہم ذمہ دار نہیں ہوں گے، مگر آپ کے فون کو ہم اپنا فون سمجھ کر ٹھیک کرتے ہیں 😊',mob:'نیا فون بہت بہت مبارک! پہلے ہی دن کور اور گلاس لگوا لیں، فون ہمیشہ نیا رہے گا 😊',ld:'شکریہ! لوڈ سے پہلے نمبر ایک بار دیکھ لیں، آپ کا پیسہ ہمیں اپنے پیسے جتنا عزیز ہے 😊',mt:'شکریہ! رقم بھیجنے سے پہلے نمبر ایک بار ضرور دیکھ لیں، ہم یہیں ہیں 😊',us:'آپ کا بھروسہ ہمارا سب سے بڑا سرمایہ ہے، شکریہ 😊',pos:'آپ کی مسکراہٹ ہماری کمائی ہے، پھر تشریف لائیں 😊'};
+const TIPS=['فون ہمیشہ اصل چارجر سے چارج کریں، بیٹری لمبی چلے گی۔','اسکرین پروٹیکٹر اور کور فون کی عمر بڑھاتے ہیں۔','OTP اور پن کسی کو نہ بتائیں، ہم بھی نہیں پوچھتے۔','فون گیلا ہو جائے تو چارج نہ کریں، سیدھا ہمارے پاس لائیں۔','پاور بینک خریدتے وقت mAh اور برانڈ ضرور دیکھیں۔'];
+const occ=()=>{const d=new Date();return d.getMonth()==7&&d.getDate()>=10&&d.getDate()<=14?'جشنِ آزادی مبارک! 🇵🇰':''};
+const warm=t=>{t=String(t);const k=/REPAIR/.test(t)?'rep':/LOAD|PACKAGE|TELECOM|SIM/.test(t)?'ld':/TRANSACTION|JAZZ|EASY|BANK/.test(t)?'mt':/USED/.test(t)?'us':/SALES RECEIPT|MOBILE/.test(t)?'mob':'pos';return`<div class=u>${occ()?occ()+'<br>':''}${WL[k]}<small>${TIPS[new Date().getMinutes()%TIPS.length]}</small></div>`};
+const KW=[[/power ?bank/,'Power banks'],[/charger|adapter|adaptor|cable|type-?c|usb|lightning/,'Chargers & Cables'],[/handsfree|hands free|earphone|earbud|airpod|headphone|buds|headset/,'Headphones & Earphones'],[/glass|protector|tempered|screen guard/,'Screen protectors'],[/case|cover|pouch/,'Cases & Covers'],[/watch|band/,'Smart watches'],[/speaker/,'Speakers'],[/memory|sd card|flash drive|pendrive/,'Memory cards & USB'],[/battery|panel|lcd|display|charging board|speaker unit|flex/,'Spare parts']];
+const BR=['Oppo','Vivo','Samsung','Infinix','Tecno','Realme','Xiaomi','Redmi','iPhone','Apple','Itel','Nokia','Huawei','Honor','Motorola','OnePlus','Sparx','QMobile','Nothing'];
+function guess(n){const t=String(n).toLowerCase();let cat='',br='';for(const[re,c]of KW)if(re.test(t)){cat=c;break}for(const b of BR)if(t.includes(b.toLowerCase())){br=b=='iPhone'?'Apple':b=='Redmi'?'Xiaomi':b;break}if(!cat&&br)cat='Mobile phones';return{cat,br}}
+const rk2=(c,b)=>rackOf(c=='Mobile phones'&&b?c+' / '+b:c);
+function smart(){const e=$('inm'),t=e.value,g=guess(t);let ch=0;if(g.cat&&DB.cats.includes(g.cat)&&g.cat!=ic){keep();ic=g.cat;ch=1}if(g.br&&g.br!=$('ibr').value&&(ic=='Mobile phones'||!$('ibr').value)){keep();ib=g.br;ch=1}if(ch){render();const n=$('inm');n.value=t;n.focus();n.setSelectionRange(t.length,t.length);msg('→ '+ic+(ib?' / '+ib:'')+' · '+rk2(ic,ib))}}
+const secLog=u=>{try{const a=JSON.parse(localStorage.sec||'[]');a.push([Date.now(),String(u||'?').slice(0,30)]);localStorage.sec=JSON.stringify(a.filter(x=>x[0]>Date.now()-6048e5).slice(-50))}catch(e){}};
+const secAl=()=>{try{const r=JSON.parse(localStorage.sec||'[]').filter(x=>x[0]>Date.now()-864e5);return r.length>=3?['Wrong password tried '+r.length+' times in 24 hours (last: '+ft(r[r.length-1][0])+'). Change passwords if this was not you.']:[]}catch(e){return[]}};
+applyWp();splash();
+
+</script><script>
+const UP_TODAY=()=>new Date().toLocaleDateString('en-CA');
+const ogmail=()=>localStorage.ogmail||'';
+const isMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+const hijri=()=>{try{return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return ''}};
+let upgOpen=false,upgNag='';
+function FV(n,w,k){
+  if(!w)return '';
+  const d=String(w).replace(/[\s-]/g,'');
+  if(['phone','sphone','num'].includes(n)&&!/^\d{11}$/.test(d))return 'Phone must be 11 digits, e.g. 03001234567.';
+  if(n=='acc'&&(k=='jazzcash'||k=='easypaisa')&&!/^(\d{11}|\d{16}|\d{18})$/.test(d))return 'Account must be 11 digits (wallet) or 16/18 digits (bank).';
+  if(n=='email'&&!isMail(String(w)))return 'Enter a valid email address.';
+  return '';
+}
+function genBar(){
+  let c;
+  do{
+    let d='2';for(let i=0;i<11;i++)d+=Math.floor(Math.random()*10);
+    let s=0;for(let i=0;i<12;i++)s+=+d[i]*(i%2?3:1);
+    c=d+((10-s%10)%10);
+  }while(DB.stock.some(x=>x.bar==c));
+  return c;
+}
+async function upgScan(){
+  if(!('BarcodeDetector' in window)||!navigator.mediaDevices)return msg('Camera scan is not available in this browser. Type the code or use a barcode scanner.');
+  const ov=document.createElement('div');
+  ov.style.cssText='position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center';
+  ov.innerHTML='<video playsinline muted style="max-width:100%;max-height:80vh"></video><button style="margin-top:12px">Cancel</button>';
+  document.body.appendChild(ov);
+  let stream=null,timer=null;
+  const stop=()=>{clearInterval(timer);if(stream)stream.getTracks().forEach(t=>t.stop());ov.remove()};
+  ov.querySelector('button').onclick=stop;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const vid=ov.querySelector('video');vid.srcObject=stream;await vid.play();
+    const det=new BarcodeDetector({formats:['ean_13','ean_8','code_128','qr_code']});
+    timer=setInterval(async()=>{const r=await det.detect(vid).catch(()=>[]);if(r.length){stop();fillCode(r[0].rawValue)}},400);
+  }catch(e){stop();msg('Camera could not start. Allow camera access and try again.')}
+}
+function fillCode(code){
+  const a=document.activeElement,el=a&&a.tagName=='INPUT'?a:($('q')||document.querySelector('.fg input'));
+  if(!el)return msg('Code: '+code);
+  el.value=code;el.dispatchEvent(new Event('input',{bubbles:true}));msg('Scanned: '+code);
+}
+function upgReport(){
+  const t0=td(),sales=DB.sales.filter(x=>x.t>=t0),rev=sm(sales,x=>x.total||0),cash=sm(sales.filter(x=>(x.pm||'Cash')=='Cash'),x=>x.paid||0);
+  const ex=sm(DB.expenses.filter(x=>x.t>=t0),x=>x.amt||0),gp=rev-sm(sales,x=>sm(x.lines||[],l=>(l.q||0)*(l.c||0)));
+  const m30=Date.now()-30*864e5,sold={},lossy=new Set();
+  DB.sales.filter(x=>x.t>=m30).forEach(x=>(x.lines||[]).forEach(l=>{sold[l.sid]=(sold[l.sid]||0)+(l.q||0);if((l.p||0)<(l.c||0))lossy.add(l.i)}));
+  const itemName=id=>((DB.stock.find(x=>x.id==id))||{n:'?'}).n;
+  const dead=DB.stock.filter(i=>i.q>0&&!sold[i.id]).map(i=>i.n);
+  const low=DB.stock.filter(i=>i.q<=DB.low).map(i=>i.n+' ('+i.q+')');
+  const top=Object.entries(sold).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,q])=>itemName(id)+' x'+q);
+  return [DB.shop+' - '+fd(Date.now()),'Bills today: '+sales.length,'Sales: '+rs(rev)+' (cash '+rs(cash)+', digital/credit '+rs(rev-cash)+')','Profit on sales: '+rs(gp)+' | Expenses: '+rs(ex)+' | Net: '+rs(gp-ex),'LOW STOCK: '+(low.join(', ')||'none'),'DEAD STOCK (no sale in 30 days): '+(dead.slice(0,15).join(', ')||'none'),'TOP SELLERS (30 days): '+(top.join(', ')||'none'),'LOSS-MAKING LINES (30 days): '+([...lossy].join(', ')||'none'),'Security events (24h): '+secAl().length].join('\n');
+}
+function guardAlert(){
+  const h=Date.now()-36e5;let a=[];try{a=JSON.parse(localStorage.sec||'[]').filter(x=>x[0]>h)}catch(e){}
+  if(a.length<3)return;
+  localStorage.upgAlert=JSON.stringify({t:Date.now(),n:a.length,users:[...new Set(a.map(x=>x[1]))]});
+  if('Notification' in window&&Notification.permission=='granted')new Notification('Shop Guard: '+a.length+' failed logins in 1 hour');
+}
+function upgMorning(){
+  const k=UP_TODAY();
+  if(me&&DB&&me.r=='owner'&&!custMode&&new Date().getHours()>=5&&localStorage.r5!==k&&upgNag!==k){
+    upgNag=k;
+    if('Notification' in window&&Notification.permission=='granted')new Notification('Shop report ready',{body:'Open Shop Guard to send the report to Gmail.'});
+    msg('Morning report ready: open the Shop Guard button');
+  }
+}
+setInterval(upgMorning,60000);
+function upgToggle(){upgOpen=!upgOpen;render()}
+function upgSaveMail(){const e=($('ug_mail').value||'').trim();if(e&&!isMail(e))return msg('Enter a valid email.');localStorage.ogmail=e;msg('Owner email saved');render()}
+function upgClearAlert(){localStorage.removeItem('upgAlert');render()}
+async function upgPromo(){
+  const name=($('ug_pn').value||'').trim().slice(0,60),pct=parseFloat($('ug_pp').value),from=$('ug_pf').value,to=$('ug_pt').value;
+  if(!name||!(pct>0&&pct<=90)||!from||!to||from>to)return msg('Enter a name, a % from 1 to 90, and valid dates.');
+  DB.promos=DB.promos||[];DB.promos.push({id:DB.seq++,name,pct,from,to});log('Promotion '+name);await save();render();msg('Promotion added');
+}
+function UPG_EXTRA(){
+  if(!me||!DB||custMode||me.r!='owner')return '';
+  const btn='<button onclick="upgToggle()" title="Reports and cloud" style="position:fixed;right:12px;bottom:12px;z-index:900;width:54px;height:54px;border-radius:50%;padding:0;font-size:22px;background:#10233f;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)">🛡️</button>';
+  if(!upgOpen)return '';
+  const today=UP_TODAY(),promos=(DB.promos||[]).filter(p=>today>=p.from&&today<=p.to);
+  let al=null;try{al=JSON.parse(localStorage.upgAlert||'null')}catch(e){}
+  const mail=(s,b)=>'mailto:'+ogmail()+'?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(String(b).slice(0,1800));
+  const A=(t,href,on)=>'<a href="'+href+'" '+(on||'')+' style="display:inline-block;margin:6px 6px 0 0;padding:10px 14px;border-radius:9px;background:#13845b;color:#fff;text-decoration:none">'+t+'</a>';
+  const B=(t,on)=>'<button onclick="'+on+'" style="margin:6px 6px 0 0">'+t+'</button>';
+  let h='<div style="position:static;background:#fff;color:#172338;border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)">';
+  h+='<div style="display:flex;justify-content:space-between;align-items:center"><b>🛡️ AI Guardian</b>'+'</div>';
+  h+='<div style="color:#718096">Today (Hijri): '+esc(hijri())+'</div>';
+  h+='<h3 style="margin:12px 0 2px">Morning report (5 AM, needs Cloud)</h3><div>'+(localStorage.r5===today?'Sent today.':'Not sent yet today.')+'</div>';
+  h+=A('Open report in Gmail',mail(DB.shop+' daily report',upgReport()),"onclick=\"localStorage.r5='"+today+"'\"");
+  h+='<div style="margin-top:8px"><input id=ug_mail value="'+esc(ogmail())+'" placeholder="owner@gmail.com" style="width:100%"> '+B('Save owner email','upgSaveMail()')+'</div>';
+  h+='<h3 style="margin:12px 0 2px">Security</h3>';
+  h+=al?('<div>'+al.n+' failed logins in 1 hour. Users: '+esc(al.users.join(', '))+'. '+esc(new Date(al.t).toLocaleString())+'</div>'+A('Email alert to owner',mail('Security alert: '+DB.shop,al.n+' failed logins in 1 hour. Users: '+al.users.join(', ')+'. Time: '+new Date(al.t).toLocaleString()))+B('Clear alert','upgClearAlert()')):'<div>No active alerts.</div>';
+  h+='<h3 style="margin:12px 0 2px">Festival promotions</h3>'+(promos.map(p=>'<div>'+esc(p.name)+': '+p.pct+'% off ('+p.from+' to '+p.to+')</div>').join('')||'<div>No promotion running today.</div>');
+  h+='<div style="margin-top:6px"><input id=ug_pn placeholder="Name, e.g. Eid offer"> <input id=ug_pp type=number placeholder="% off" style="width:80px"></div>';
+  h+='<div style="margin-top:6px"><input id=ug_pf type=date> <input id=ug_pt type=date> '+B('Add promotion','upgPromo()')+'</div>';
+  h+=cloudSection();h+='<h3 style="margin:12px 0 2px">Tools</h3>'+B('📷 Scan barcode','upgScan()');
+  h+='<div style="color:#718096;margin-top:6px">Products saved without a barcode get an internal EAN-13 code automatically.</div></div>';
+  return h;
+}
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))Promise.resolve().catch(()=>{})}catch(e){}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+document.addEventListener('click',()=>{if('Notification' in window&&Notification.permission=='default')Notification.requestPermission().catch(()=>{})},{once:true});
+</script><script>/* Abdullah Mobile Hub - Guard engine. Runs on the phone, offline. No DOM, no network. */
+(function(root){
+'use strict';
+const DAY=864e5;
+const sum=(a,f)=>a.reduce((z,x)=>z+(+f(x)||0),0);
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const nameOf=(DB,id)=>{const i=DB.stock.find(x=>x.id==id);return i?i.n:'item '+id};
+function soldSince(DB,since){const m={};DB.sales.forEach(s=>{if(s.t>=since)(s.lines||[]).forEach(l=>{m[l.sid]=(m[l.sid]||0)+(+l.q||0)})});return m}
+function avgDaily(DB,now,days){const t0=dayStart(now),from=t0-days*DAY;return sum(DB.sales.filter(s=>s.t>=from&&s.t<t0),s=>s.total)/days}
+function summary(DB,now){
+  now=now||Date.now();
+  const t0=dayStart(now),today=DB.sales.filter(s=>s.t>=t0),m=soldSince(DB,now-30*DAY);
+  const rev=sum(today,s=>s.total),cash=sum(today.filter(s=>(s.pm||'Cash')==='Cash'),s=>s.paid);
+  const cost=sum(today,s=>sum(s.lines||[],l=>(l.q||0)*(l.c||0)));
+  const ex=sum(DB.expenses.filter(e=>e.t>=t0),e=>e.amt);
+  return{bills:today.length,revenue:rev,cash,digital:rev-cash,profit:rev-cost,expenses:ex,net:rev-cost-ex,
+    low:DB.stock.filter(i=>i.q<=(DB.low||3)).map(i=>i.n+' ('+i.q+')'),
+    dead:DB.stock.filter(i=>i.q>0&&!m[i.id]).map(i=>i.n),
+    top:Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,q])=>nameOf(DB,id)+' x'+q),
+    reorder:DB.stock.filter(i=>m[i.id]).map(i=>({n:i.n,days:i.q/(m[i.id]/30)})).filter(x=>x.days<7).map(x=>x.n+' (about '+Math.max(0,Math.floor(x.days))+' days left)')};
+}
+function alerts(DB,now,o){
+  o=o||{};now=now||Date.now();
+  const t0=dayStart(now),today=DB.sales.filter(s=>s.t>=t0),big=o.bigCash||200000,out=[],loss=new Set();
+  today.forEach(s=>(s.lines||[]).forEach(l=>{if(l.c>0&&l.p<l.c)loss.add(l.i)}));
+  if(loss.size)out.push({key:'loss:'+t0+':'+[...loss].sort().join('|'),level:'medium',msg:'Sold below cost today: '+[...loss].slice(0,5).join(', ')});
+  today.forEach(s=>{const g=(s.total||0)+(s.disc||0);if(g>0&&(s.disc||0)/g>0.3)out.push({key:'disc:'+s.id,level:'high',msg:'Bill S'+s.id+' has a discount above 30% (Rs '+s.disc+').'})});
+  today.filter(s=>(s.pm||'Cash')==='Cash'&&(s.paid||0)>=big).forEach(s=>out.push({key:'cash:'+s.id,level:'high',msg:'Large cash bill S'+s.id+': Rs '+s.paid+'.'}));
+  DB.stock.filter(i=>i.q<0).forEach(i=>out.push({key:'neg:'+i.id+':'+i.q,level:'high',msg:'Stock of '+i.n+' is negative ('+i.q+').'}));
+  const avg=avgDaily(DB,now,14),rev=sum(today,s=>s.total);
+  if(new Date(now).getHours()>=18&&avg>0&&rev<avg*0.3)out.push({key:'drop:'+t0,level:'medium',msg:'Sales today (Rs '+Math.round(rev)+') are under 30% of the 14-day average (Rs '+Math.round(avg)+').'});
+  return out;
+}
+function text(S,shop){
+  return [shop+' - daily report','Bills: '+S.bills,'Sales: Rs '+S.revenue+' (cash Rs '+S.cash+', digital/credit Rs '+S.digital+')',
+    'Profit on sales: Rs '+S.profit+' | Expenses: Rs '+S.expenses+' | Net: Rs '+S.net,'Low stock: '+(S.low.join(', ')||'none'),
+    'Dead stock (no sale in 30 days): '+(S.dead.slice(0,20).join(', ')||'none'),'Top sellers (30 days): '+(S.top.join(', ')||'none'),
+    'Reorder soon: '+(S.reorder.join(', ')||'none')].join('\n');
+}
+const G={summary,alerts,text,avgDaily};
+if(typeof module!=='undefined'&&module.exports)module.exports=G;else root.Guard=G;
+})(typeof self!=='undefined'?self:globalThis);
+</script><script>/* v3: cloud sync, owner alerts, crash guard */
+let v3Last=0;
+const cbtn=(t,on)=>'<button onclick="'+on+'" style="margin:6px 6px 0 0">'+t+'</button>';
+const cloudCfg=()=>(DB&&DB.cloud)||null;
+function upgReport(){return typeof Guard==='undefined'?'Report module missing':Guard.text(Guard.summary(DB,Date.now()),DB.shop)}
+function cloudSection(){
+  if(!me||me.r!='owner'||!DB)return '';
+  const c=cloudCfg(),al=(DB.alerts||[]).slice(-3).reverse();
+  return '<h3 style="margin:12px 0 2px">Cloud and alerts</h3><div>'+(c?'Connected to '+esc(location.origin):'Not connected. Paste the server token below.')+'</div>'
+    +'<div style="margin-top:6px"><input id=cl_tok type=password placeholder="Server token (32+ characters)" style="width:100%"> '+cbtn('Save token','cloudSave()')+'</div>'
+    +cbtn('Backup now','cloudBackup()')+cbtn('Restore from cloud','cloudRestore()')+cbtn('Send summary now','cloudSummary(true)')
+    +'<div style="margin-top:8px">'+(al.map(a=>'<div>'+esc(a.level.toUpperCase())+': '+esc(a.msg)+'</div>').join('')||'<div>No alerts.</div>')+'</div>';
+}
+async function cloudCall(method,path,data){
+  const c=cloudCfg();if(!c)throw new Error('not connected');
+  const opt={method,headers:{Authorization:'Bearer '+c.token,'Content-Type':'application/json'}};
+  if(data!==undefined)opt.body=typeof data==='string'?data:JSON.stringify(data);
+  const r=await fetch(path,opt);
+  if(!r.ok)throw new Error('server answered '+r.status);
+  return method==='GET'?r.json():null;
+}
+async function cloudSave(){const t=($('cl_tok').value||'').trim();if(t.length<32)return msg('Token must be at least 32 characters.');DB.cloud={token:t};await save();render();msg('Token saved')}
+async function cloudSummary(force){if(!cloudCfg())return;try{await cloudCall('POST','/api/summary',{day:UP_TODAY(),text:upgReport()});if(force)msg('Summary sent to the server')}catch(e){if(force)msg('Summary not sent: '+e.message)}}
+async function cloudBackup(){try{const vault=localStorage.getItem('vault');if(!vault)return msg('Nothing to back up yet.');await cloudCall('PUT','/api/backup',vault);msg('Encrypted backup uploaded')}catch(e){msg('Backup failed: '+e.message)}}
+async function cloudRestore(){if(!confirm('Replace the data on this phone with the cloud backup? Back up first if this phone has newer sales.'))return;try{const j=await cloudCall('GET','/api/backup');localStorage.setItem('vault',JSON.stringify(j));lock();msg('Restored. Log in with the shop password.')}catch(e){msg('Restore failed: '+e.message)}}
+function guardRun(){
+  if(typeof Guard==='undefined'||!me||!DB||custMode)return;
+  const seen=new Set(DB.guardSeen||[]),fresh=Guard.alerts(DB,Date.now()).filter(a=>!seen.has(a.key));
+  if(!fresh.length)return;
+  DB.guardSeen=[...seen,...fresh.map(a=>a.key)].slice(-500);
+  DB.alerts=(DB.alerts||[]).concat(fresh.map(a=>({t:Date.now(),level:a.level,msg:a.msg}))).slice(-200);
+  save().then(()=>{
+    if('Notification' in window&&Notification.permission=='granted')new Notification('Shop alert: '+fresh[0].msg.slice(0,90));
+    if(cloudCfg())cloudCall('POST','/api/alert',{title:DB.shop+': '+fresh.length+' alert(s)',text:fresh.map(a=>a.level.toUpperCase()+' - '+a.msg).join('\n')}).catch(()=>{});
+  });
+}
+setInterval(()=>{guardRun();if(Date.now()-v3Last>18e5){v3Last=Date.now();cloudSummary(false)}},3e5);
+addEventListener('unhandledrejection',e=>{e.preventDefault();msg('That action could not finish. Your saved data is safe. Please try again.')});
+</script><script>
+/* v5 (APK): Main and More menu, AI Guardian page, phone/desktop switch, back button, Gmail, owner-access photo */
+(function(){
+  const all=[];GL.forEach(g=>g[1].forEach(it=>all.push(it)));
+  if(!all.some(x=>x[0]==='guard'))all.push(['guard','✦','AI Guardian',1]);
+  const front=['home','pos','msale','repairs','customers','stock','mobiles','inst','guard','ask','find'];
+  const main=front.map(k=>all.find(x=>x[0]==k)).filter(Boolean);
+  main.push(['togglev','⇄','Desktop / Phone view']);
+  const more=all.filter(x=>!front.includes(x[0]));
+  GL.length=0;GL.push(['Main',main]);if(more.length)GL.push(['More',more]);
+  if(!N.some(x=>x[0]==='guard'))N.push(['guard','AI Guardian',1]);
+  N.push(['togglev','Desktop / Phone view']);
+})();
+P.togglev=()=>{localStorage.view=localStorage.view=='d'?'m':'d';applyView();tab='home';return P.home()};
+P.guard=()=>{
+  upgOpen=true;let panel='';try{panel=UPG_EXTRA()}finally{upgOpen=false}
+  const S=Guard.summary(DB,Date.now()),al=(DB.alerts||[]).slice(-6).reverse();
+  const card=(t,x)=>'<div style="background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)"><div style="color:#86868b;font-size:12px">'+t+'</div><div style="font-size:20px;font-weight:700">'+x+'</div></div>';
+  const rows=a=>a.length?a.map(x=>'<div style="padding:5px 0;border-bottom:1px solid #eee">'+esc(x)+'</div>').join(''):'<div style="color:#86868b">None</div>';
+  return '<div style="padding:4px"><h2 style="margin:0 0 4px">AI Guardian</h2>'
+    +'<div style="color:#86868b;margin-bottom:12px">Shop ka rozana jaiza: sales, stock, alerts aur reports. Sirf owner ko dikhta hai.</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">'
+    +card('Bills today',S.bills)+card('Sales today','Rs '+Math.round(S.revenue))+card('Profit today','Rs '+Math.round(S.profit))+card('Low stock',S.low.length)
+    +'</div><h3 style="margin:14px 0 4px">Reorder soon</h3>'+rows(S.reorder)
+    +'<h3 style="margin:14px 0 4px">Dead stock (30 days)</h3>'+rows(S.dead.slice(0,10))
+    +'<h3 style="margin:14px 0 4px">Alerts</h3>'+(al.length?al.map(a=>'<div style="padding:5px 0;border-bottom:1px solid #eee">'+esc(a.level.toUpperCase())+': '+esc(a.msg)+'</div>').join(''):'<div style="color:#86868b">No alerts yet.</div>')
+    +'<h3 style="margin:14px 0 4px">Reports, cloud and owner photos</h3></div>'+panel;
+};
+function androidBack(){
+  if(upgOpen){upgOpen=false;render();return true}
+  if(me&&!custMode){const home=me.r=='owner'?'home':'pos';if(tab!==home){tab=home;render();return true}}
+  return false;
+}
+async function snapOwnerAccess(){
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    const vid=document.createElement('video');vid.muted=true;vid.playsInline=true;vid.srcObject=st;await vid.play();
+    await new Promise(r=>setTimeout(r,700));
+    const c=document.createElement('canvas');c.width=vid.videoWidth||640;c.height=vid.videoHeight||480;
+    c.getContext('2d').drawImage(vid,0,0,c.width,c.height);
+    st.getTracks().forEach(t=>t.stop());
+    cloudCall('POST','/api/photo',{name:'owner-access-'+Date.now()+'.jpg',b64:c.toDataURL('image/jpeg',0.8).split(',')[1]}).catch(()=>{});
+  }catch(e){}
+}
+const loginPlain=login;
+login=async function(){
+  const un=v('un');const r=await loginPlain();
+  if(V&&V.users&&V.users.some(u=>u.n===un&&u.r==='owner'))snapOwnerAccess();
+  return r;
+};
+</script><script>
+/* v6 (APK): Settings page, cloud sync + 5 AM Gmail report (Google Apps Script), Claude / ChatGPT through the internet allowlist, WiFi and Bluetooth printing, fingerprint login */
+const WAIT={};let WSEQ=0,NETSEQ=0;const NETQ={};
+const AI_SYSTEM='You are the shop assistant of Abdullah Mobile Hub, a Pakistani mobile and accessories shop. Answer briefly in Roman Urdu or English. Use only the numbers you are given. Never invent figures.';
+function hexOf(u8){return Array.from(u8,b=>b.toString(16).padStart(2,'0')).join('')}
+function unhexU8(h){const n=(h||'').length>>1,r=new Uint8Array(n);for(let i=0;i<n;i++)r[i]=parseInt(h.substr(i*2,2),16);return r}
+function unhexText(h){return new TextDecoder().decode(unhexU8(h))}
+function hubCfg(){return DB.cfg||(DB.cfg={aiProvider:'claude',printType:'none',paper:58})}
+function netCall(method,url,headers,body){return new Promise((res,rej)=>{const id='n'+(++NETSEQ);NETQ[id]={res,rej};AndroidPlus.http(id,method,url,headers||'',hexOf(new TextEncoder().encode(body||'')))})}
+function netDone(id,status,hex){const c=NETQ[id];if(!c)return;delete NETQ[id];const t=unhexText(hex);if(+status>0)c.res({status:+status,text:t});else c.rej(new Error(t))}
+function waitFor(fn){return new Promise((res,rej)=>{const id='w'+(++WSEQ);WAIT[id]={res,rej};fn(id)})}
+function nativeDone(id,ok,hex){const c=WAIT[id];if(!c)return;delete WAIT[id];const t=unhexText(hex);if(+ok===1)c.res(t);else c.rej(new Error(t))}
+function printDone(id,ok,hex){nativeDone(id,ok,hex)}
+function fpDone(id,ok,hex){nativeDone(id,ok,hex)}
+function fpUnlockDone(id,ok,hex){nativeDone(id,ok,hex)}
+
+/* ---- AI: the only internet the app uses is the provider you chose (see the Java allowlist) ---- */
+async function askAI(q){
+  const c=hubCfg();if(!c.aiKey)throw new Error('Settings mein AI key save karein');
+  const S=Guard.summary(DB,Date.now());
+  const user='Shop data (today): bills '+S.bills+', sales Rs '+Math.round(S.revenue)+', profit Rs '+Math.round(S.profit)+'. Low stock: '+(S.low.join(', ')||'none')+'. Reorder soon: '+(S.reorder.join(', ')||'none')+'. Dead stock: '+(S.dead.slice(0,10).join(', ')||'none')+'.\n\nQuestion: '+q;
+  if(c.aiProvider==='openai'){
+    const r=await netCall('POST','https://api.openai.com/v1/chat/completions','Authorization: Bearer '+c.aiKey+'\ncontent-type: application/json',JSON.stringify({model:c.aiModel||'gpt-4o-mini',max_tokens:500,messages:[{role:'system',content:AI_SYSTEM},{role:'user',content:user}]}));
+    const j=JSON.parse(r.text||'{}');if(r.status>=300)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+    return j.choices[0].message.content;
+  }
+  const r=await netCall('POST','https://api.anthropic.com/v1/messages','x-api-key: '+c.aiKey+'\nanthropic-version: 2023-06-01\ncontent-type: application/json',JSON.stringify({model:c.aiModel||'claude-haiku-5-5',max_tokens:500,system:AI_SYSTEM,messages:[{role:'user',content:user}]}));
+  const j=JSON.parse(r.text||'{}');if(r.status>=300)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
+  return j.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');
+}
+async function askFromUI(){const q=($('ai_q').value||'').trim();if(!q)return;$('ai_out').textContent='...';try{$('ai_out').textContent=await askAI(q)}catch(e){$('ai_out').textContent='AI: '+e.message}}
+
+/* ---- cloud: Google Apps Script URL (allowlisted) ---- */
+async function cloudCall(method,path,data){
+  const c=hubCfg();if(!c.scriptUrl||!c.scriptToken)throw new Error('Cloud settings bharein');
+  const b={token:c.scriptToken};
+  if(method==='POST'&&path==='/api/summary')Object.assign(b,{action:'summary',day:data.day,text:data.text});
+  else if(method==='POST'&&path==='/api/alert')Object.assign(b,{action:'alert',title:data.title,text:data.text});
+  else if(method==='PUT')Object.assign(b,{action:'backup_put',vault:data});
+  else if(method==='GET')Object.assign(b,{action:'backup_get'});
+  else if(method==='POST'&&path==='/api/photo')Object.assign(b,{action:'photo',name:data.name,b64:data.b64});
+  else throw new Error('Unsupported request');
+  const r=await netCall('POST',c.scriptUrl,'content-type: application/json',JSON.stringify(b));
+  const j=JSON.parse(r.text||'{}');if(!j.ok)throw new Error(j.error||('server '+r.status));
+  return method==='GET'?j.vault:j;
+}
+async function cloudRestore(){
+  if(!confirm('Cloud backup se is phone ka data badal jayega. Pehle current backup upload kar lein.'))return;
+  try{const v=await cloudCall('GET','/api/backup');localStorage.setItem('vault',v);lock();msg('Restored. Shop password se login karein.')}catch(e){msg('Restore failed: '+e.message)}
+}
+function cloudSection(){return '<div class=muted>Cloud, AI aur printer ki settings ab Settings page par hain.</div>'}
+
+/* ---- settings page ---- */
+async function saveSettings(){
+  const g=id=>{const e=$(id);return e?e.value.trim():''};
+  const c=hubCfg();
+  c.ownerEmail=g('st_mail')||c.ownerEmail||'';c.scriptUrl=g('st_url')||c.scriptUrl||'';c.scriptToken=g('st_tok')||c.scriptToken||'';
+  c.aiProvider=g('st_prov')||c.aiProvider||'claude';c.aiModel=g('st_model');if(g('st_key'))c.aiKey=g('st_key');
+  c.printType=g('st_ptype')||c.printType||'none';c.printerIp=g('st_ip')||c.printerIp||'';c.btMac=g('st_bt')||c.btMac||'';c.paper=+g('st_paper')||c.paper||58;
+  localStorage.ogmail=c.ownerEmail;
+  DB.cloud=(c.scriptUrl&&c.scriptToken)?{token:c.scriptToken}:null;
+  await save();render();msg('Settings saved');
+}
+function copyScript(){AndroidPlus.copyText(AndroidPlus.getAsset('script.gs'));}
+
+/* ---- printing: WiFi / Bluetooth ESC/POS, or the phone's print menu ---- */
+function htmlToText(h){return String(h).replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|tr|h[1-6]|li|table)>/gi,'\n').replace(/<\/t[dh]>/gi,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&')}
+function escposBytes(text,paper){
+  const cols=+paper===80?48:32,out=[0x1b,0x40];
+  for(const raw of String(text).split('\n')){
+    const line=raw.replace(/[^\x20-\x7e]/g,'?').replace(/\s+$/,'');
+    if(!line){out.push(0x0a);continue}
+    for(let i=0;i<line.length;i+=cols){for(const ch of line.slice(i,i+cols))out.push(ch.charCodeAt(0));out.push(0x0a)}
+  }
+  out.push(0x0a,0x0a,0x0a,0x1d,0x56,0x00);
+  return new Uint8Array(out);
+}
+function pr(h){
+  const c=(DB&&DB.cfg)||{};
+  if(c.printType==='bt'||c.printType==='wifi'){
+    const hex=hexOf(escposBytes(htmlToText(h),c.paper));
+    const job=c.printType==='bt'?waitFor(id=>AndroidPlus.btPrint(id,c.btMac||'',hex)):waitFor(id=>AndroidPlus.printWifi(id,c.printerIp||'','9100',hex));
+    return job.then(()=>msg('Printed')).catch(e=>msg('Print failed: '+e.message));
+  }
+  if(window.Android&&window.Android.print)return window.Android.print(h,'Receipt');
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);f.onload=()=>{f.contentWindow.print();setTimeout(()=>f.remove(),6e4)};f.srcdoc=h;
+}
+function testPrint(){pr('<div>ABDULLAH MOBILE HUB</div><div>Test print - printer theek hai</div>')}
+
+/* ---- fingerprint ---- */
+function fpSetup(){const pw=$('st_fppw').value;if(!pw)return msg('Password likhein');waitFor(id=>AndroidPlus.fpEnroll(id,pw)).then(()=>{localStorage.fpOn='1';msg('Fingerprint on ho gaya');render()}).catch(e=>msg('Fingerprint: '+e.message))}
+function fpOff(){localStorage.removeItem('fpOn');msg('Fingerprint band kar diya');render()}
+function fpLogin(){waitFor(id=>AndroidPlus.fpUnlock(id)).then(pw=>{const o=V.users.find(u=>u.r==='owner');$('un').value=o.n;$('pw').value=pw;login()}).catch(e=>msg('Fingerprint: '+e.message))}
+UPG_EXTRA=(function(prev){return function(){if(!me&&V&&localStorage.fpOn==='1'&&AndroidPlus.fpAvailable()==='1')return '<div style="text-align:center;margin-top:14px"><button onclick="fpLogin()">Fingerprint se kholen</button></div>';return prev()}})(UPG_EXTRA);
+
+/* ---- screens ---- */
+P.setx=()=>{
+  const c=hubCfg(),fpOk=AndroidPlus.fpAvailable()==='1';
+  const inp=(id,label,val,type)=>'<label class=set-l>'+label+'</label><input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val||'')+'" class=set-i>';
+  const card=(t,b)=>'<div class=set-c><h3 style="margin:0 0 8px">'+t+'</h3>'+b+'</div>';
+  const btn=(t,on,sec)=>'<button class="'+(sec?'secondary':'')+'" onclick="'+on+'" style="margin:6px 6px 0 0">'+t+'</button>';
+  const sel=(id,opts,cur)=>'<select id="'+id+'" class=set-i>'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(cur)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
+  const bt=(AndroidPlus.btList()||'').split(';').filter(Boolean).map(x=>x.split('|'));
+  return '<div style="max-width:720px"><h2 style="margin:0">Settings</h2><div class=muted style="margin-bottom:10px">Cloud, AI, printer aur fingerprint yahin set hote hain. Keys aur passwords encrypted data mein save hote hain.</div>'
+  +card('Owner',inp('st_mail','Owner Gmail (reports aur alerts yahan aayenge)',c.ownerEmail||localStorage.ogmail||''))
+  +card('Cloud and 5 AM Gmail report (free: Google Apps Script)','<div class=muted>1) "Script copy karein" dabayein. 2) script.google.com par naya project banayein, code paste karein, TOKEN aur OWNER email bharein. 3) setup() ek baar chalayein. 4) Deploy > Web app > Anyone, phir URL yahan dalen.</div>'+btn('Script copy karein','copyScript()',1)+inp('st_url','Web app URL',c.scriptUrl||'')+inp('st_tok','Token (script wala hi)',c.scriptToken||'','password')+btn('Save','saveSettings()')+btn('Abhi sync karein','cloudSummary(true)',1)+btn('Backup upload','cloudBackup()',1)+btn('Backup restore','cloudRestore()',1))
+  +card('AI (sirf is provider ki internet access chalegi)','<label class=set-l>Provider</label>'+sel('st_prov',[['claude','Claude (Anthropic)'],['openai','ChatGPT (OpenAI)']],c.aiProvider||'claude')+inp('st_key','API key'+(c.aiKey?' (saved)':''),'','password')+inp('st_model','Model (khali chhod sakte hain)',c.aiModel||'')+btn('Save','saveSettings()'))
+  +card('Printer (Bluetooth ya WiFi)','<label class=set-l>Type</label>'+sel('st_ptype',[['none','Phone print (system)'],['bt','Bluetooth printer'],['wifi','WiFi printer']],c.printType||'none')+'<label class=set-l>Bluetooth printer (pehle Android Settings mein pair karein)</label>'+sel('st_bt',bt.map(x=>[x[1],x[0]]),c.btMac||'')+inp('st_ip','WiFi printer IP (jaise 192.168.1.50)',c.printerIp||'')+'<label class=set-l>Paper</label>'+sel('st_paper',[['58','58 mm'],['80','80 mm']],c.paper||58)+btn('Save','saveSettings()')+btn('Test print','testPrint()',1))
+  +card('Fingerprint lock',fpOk?'<div class=muted>Fingerprint sensor mil gaya. Login par fingerprint ka button aayega.</div>'+inp('st_fppw','Password (sirf on karne ke waqt)','','password')+btn('Fingerprint on karein','fpSetup()')+btn('Band karein','fpOff()',1):'<div class=muted>Is phone par fingerprint sensor ya enrolled fingerprint nahi mila.</div>')
+  +'</div>';
+};
+(function(){const prev=P.guard;P.guard=()=>'<div class=set-c><h3 style="margin:0 0 8px">Poochein (AI)</h3><input id=ai_q placeholder="Jaise: aaj kya kam hai?" class=set-i> <button onclick="askFromUI()">Poochein</button><div id=ai_out class=muted style="white-space:pre-wrap;margin-top:8px"></div></div>'+prev();})();
+GL[0][1].push(['setx','⚙','Settings',1]);N.push(['setx','Settings',1]);
+</script></body></html>
